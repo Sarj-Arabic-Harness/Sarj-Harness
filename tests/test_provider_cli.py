@@ -75,10 +75,11 @@ class ProviderTests(unittest.TestCase):
 
 
 class CLITests(unittest.TestCase):
-    def process(self, endpoint, trace=None, **env_overrides):
+    def process(self, endpoint, trace=None, arguments=(), **env_overrides):
         args = [sys.executable, "-m", "sarj_harness", "--model", "fixture", "--endpoint", endpoint,
                 "--max-wall-seconds", "5", "--request-timeout", "2"]
         if trace: args += ["--trace", str(trace)]
+        args.extend(arguments)
         env = {**os.environ, "OPENAI_API_KEY": "DUMMY_FIXTURE_KEY", **env_overrides}
         return subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 text=True, encoding="utf-8", env=env)
@@ -124,6 +125,34 @@ class CLITests(unittest.TestCase):
             self.assertEqual(child.returncode, 0, error)
             self.assertIn("السجل ٠٠١٥", output)
             self.assertEqual(decode(output)["answer"], "السجل ٠٠١٥")
+
+    def test_published_packet_preflight_and_four_cli_tool_round_trips(self):
+        packet = (Path(__file__).resolve().parents[1] / "examples/paired-catalog.jsonl").read_text(encoding="utf-8")
+        env = dict(os.environ)
+        env.pop("OPENAI_API_KEY", None)
+        check = subprocess.run([sys.executable, "-m", "sarj_harness", "--check-catalogs"], input=packet,
+                               capture_output=True, text=True, encoding="utf-8", env=env, timeout=5)
+        self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+        catalogs = {item["language"]: item for item in decode(check.stdout)["catalogs"]}
+        self.assertEqual(catalogs["ar"]["comparison_input_sha256"], catalogs["en"]["comparison_input_sha256"])
+        reply = {"kind": "tool_response", "call_id": "call-1", "value": {"title": "أَمَل"}}
+        for controller in ("en", "ar"):
+            for language in ("en", "ar"):
+                with self.subTest(controller=controller, catalog=language), HTTPFixture([tool(), final("أَمَل")]) as fixture:
+                    child = self.process(fixture.endpoint, arguments=["--controller-language", controller,
+                                                                      "--catalog-language", language])
+                    output, error = child.communicate(packet + encode(reply) + "\n", timeout=5)
+                    self.assertEqual(child.returncode, 0, error + output)
+                    call, result = [decode(line) for line in output.splitlines()]
+                    self.assertEqual((call["tool"], call["arguments"]), ("read_record", {"record": "٠٠١٥"}))
+                    self.assertEqual(result["catalog"], catalogs[language])
+                    self.assertEqual(result["profile"]["controller_language"], controller)
+                    self.assertEqual(result["profile"]["response_language"], "ar")
+                    self.assertEqual(result["answer"], "أَمَل")
+                    spec = fixture.requests[0]["tools"][0]
+                    expected = ("المعرّف كما ورد." if language == "ar" else "Identifier exactly as supplied.")
+                    self.assertEqual(spec["parameters"]["properties"]["record"]["description"], expected)
+                    self.assertEqual(len(fixture.requests), 2)
 
     def test_missing_key_is_public_error_not_a_traceback(self):
         env = dict(os.environ); env.pop("OPENAI_API_KEY", None)

@@ -12,7 +12,7 @@ QUESTION_TOOL = "harness_request_user_input"
 
 @dataclass(frozen=True)
 class Limits:
-    max_model_calls: int = 8
+    max_model_calls: int | None = None
     max_external_calls: int = 8
     max_output_tokens: int = 1024
     max_wall_seconds: float = 120
@@ -20,10 +20,15 @@ class Limits:
     max_request_bytes: int = 1_048_576
 
     def __post_init__(self):
-        for name in ("max_model_calls", "max_external_calls", "max_output_tokens", "max_request_bytes"):
+        for name in ("max_external_calls", "max_output_tokens", "max_request_bytes"):
             value = getattr(self, name)
             if type(value) is not int or value < 1:
                 raise HarnessError("invalid_limits")
+        if self.max_model_calls is None:
+            # Each serial tool or clarification needs one model call, followed by a final-answer call.
+            object.__setattr__(self, "max_model_calls", self.max_external_calls + 1)
+        elif type(self.max_model_calls) is not int or self.max_model_calls < 1:
+            raise HarnessError("invalid_limits")
         for name in ("max_wall_seconds", "request_timeout"):
             value = getattr(self, name)
             if type(value) not in {int, float} or not math.isfinite(value) or value <= 0:

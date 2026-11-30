@@ -160,6 +160,28 @@ class AgentTests(unittest.TestCase):
             Agent(provider, limits=Limits(max_request_bytes=20)).run(public(), gateway)
         self.assertFalse(provider.requests)
 
+    def test_serial_budget_allows_eight_actions_and_a_final_turn(self):
+        for actions in (1, 8):
+            with self.subTest(actions=actions):
+                provider = FakeProvider([tool(call_id=f"call-{i}") for i in range(actions)] + [final()])
+                result = Agent(provider, limits=Limits(max_external_calls=actions)).run(public(), PublicGateway())
+                self.assertEqual(result["model_calls"], actions + 1)
+                self.assertEqual(result["external_calls"], actions)
+        self.assertEqual(Limits().max_model_calls, 9)
+        self.assertEqual(Limits(max_model_calls=2, max_external_calls=8).max_model_calls, 2)
+
+    def test_provider_output_cap_is_distinct_from_a_generic_incomplete_reply(self):
+        for details, expected in (({"reason": "max_output_tokens"}, "model_output_token_limit"),
+                                  ({"reason": "content_filter"}, "model_response_not_completed")):
+            response = {**tool(), "status": "incomplete", "incomplete_details": details}
+            gateway, events = PublicGateway(), []
+            with self.assertRaisesRegex(HarnessError, expected):
+                Agent(FakeProvider([response]), record=events.append).run(public(), gateway)
+            self.assertEqual(gateway.calls, [])
+            self.assertEqual(events[-1]["code"], expected)
+            request = next(event for event in events if event["event"] == "model_request")
+            self.assertEqual(request["request_bytes"], len(encode(request["payload"]).encode("utf-8")))
+
     def test_uncertain_external_failure_is_not_replayed_and_message_is_not_leaked(self):
         class CommittedButDisconnected(PublicGateway):
             def invoke(self, *args):

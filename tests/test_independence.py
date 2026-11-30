@@ -26,4 +26,4 @@ class IndependenceTests(unittest.TestCase):
             result = subprocess.run([sys.executable, "-I", "-c", "import sys; import sarj_harness; from sarj_harness.agent import Agent; from sarj_harness.profiles import Profile; assert not {'runtime','integrations','evaluation','inspect_ai'} & sys.modules.keys(); print(Profile().metadata()['profile_id'])"],
                                     cwd=unrelated, capture_output=True, text=True, timeout=5)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(result.stdout.strip(), "independent-generic-v1-draft")
+            self.assertEqual(result.stdout.strip(), "independent-generic-v2-draft")

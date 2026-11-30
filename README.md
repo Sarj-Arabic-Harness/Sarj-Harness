@@ -33,13 +33,23 @@ Configure `OPENAI_API_KEY` in the calling process, outside source files. The app
 ```sh
 .venv/bin/sarj-harness --model YOUR_HOSTED_RESPONSES_MODEL \
   --controller-language ar --response-language ar \
-  --max-model-calls 8 --max-external-calls 8 \
+  --max-external-calls 8 \
   --max-output-tokens 1024 --max-wall-seconds 120
 ```
 
 The external caller writes a `begin` packet on stdin and reads JSONL events on stdout. When the agent emits a tool/user request, the external caller supplies the correlated reply. This is an application protocol, not MCP and not Sarj's benchmark action schema. It is the only interface shared on the wire; there is no shared implementation or schema package.
 
-Keep executable names such as `read_record` stable. The caller chooses the language of tool and parameter descriptions and can provide Arabic display labels in its own UI. The evidence review explains the naming rule, what Arabic tool-use studies measured and how to compare description languages in Sarj. [Design decisions and literature](docs/DECISIONS.md)
+The default serial budget covers eight external actions and a ninth model call for the final reply. An explicit `--max-model-calls` overrides that calculation.
+
+## Compare English and Arabic tool descriptions
+
+Keep a single catalog with stable IDs such as `read_record`. In a paired request, supply the English descriptions in `tools` and their Arabic counterparts in `arabic_descriptions`. The harness selects English by default for this format. With an ordinary `tools` packet it continues to use the supplied prose in any language.
+
+```sh
+.venv/bin/sarj-harness --check-catalogs < examples/paired-catalog.jsonl
+```
+
+This offline check verifies the allowed description fields and prints the two catalog fingerprints and their shared public-input fingerprint. To run a trial, the external executor starts the ordinary CLI with `--model MODEL --catalog-language en` or `--catalog-language ar`, sends the same begin packet and responds to tool requests. The controller and reply language remain independently selectable. [Runnable example](examples/paired-catalog.jsonl) · [Protocol](docs/PROTOCOL.md#paired-tool-descriptions) · [Audit of the source paper and released catalogs](docs/DECISIONS.md#what-the-literature-measured)
 
 ## Boundaries and current limits
 

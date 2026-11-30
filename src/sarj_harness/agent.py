@@ -2,6 +2,8 @@
 from dataclasses import asdict
 import time
 
+from . import __version__
+from .catalogs import prepare_request
 from .codec import decode, detached, encode
 from .contracts import Limits, PublicRequest, QUESTION_TOOL
 from .errors import HarnessError
@@ -9,19 +11,20 @@ from .profiles import Profile
 
 
 class Agent:
-    def __init__(self, provider, *, profile=None, limits=None, record=None, clock=time.monotonic):
+    def __init__(self, provider, *, profile=None, limits=None, catalog_language=None, record=None, clock=time.monotonic):
         self.provider = provider
         self.profile = profile or Profile()
         self.limits = limits or Limits()
+        self.catalog_language = catalog_language
         self.record = record or (lambda event: None)
         self.clock = clock
         self._used = False
 
-    def run(self, public: PublicRequest, gateway):
+    def run(self, public: PublicRequest | dict, gateway):
         if self._used:
             raise HarnessError("agent_instance_already_used")
         self._used = True
-        public = PublicRequest.parse(asdict(public))
+        public, catalog = prepare_request(public, self.catalog_language)
         deadline = self.clock() + self.limits.max_wall_seconds
         calls = external = 0
         seen = set()
@@ -35,8 +38,8 @@ class Agent:
         allowed = {tool["name"] for tool in tools}
         history = [{"role": "user", "content": encode({"request": public.request, "context": public.context})}]
         instructions = self.profile.instructions + "\nPublic policy / السياسة المعلنة:\n" + public.policy
-        self.record({"event": "started", "version": "0.1.0", "requested_model": self.provider.model,
-                     "profile": self.profile.metadata(), "limits": asdict(self.limits)})
+        self.record({"event": "started", "version": __version__, "requested_model": self.provider.model,
+                     "profile": self.profile.metadata(), "catalog": detached(catalog), "limits": asdict(self.limits)})
 
         def remaining():
             left = deadline - self.clock()
@@ -52,13 +55,21 @@ class Agent:
                 packet = {"model": self.provider.model, "instructions": instructions, "input": detached(history),
                           "tools": detached(tools), "parallel_tool_calls": False, "store": False,
                           "include": ["reasoning.encrypted_content"], "max_output_tokens": self.limits.max_output_tokens}
-                if len(encode(packet).encode("utf-8")) > self.limits.max_request_bytes:
+                request_bytes = len(encode(packet).encode("utf-8"))
+                if request_bytes > self.limits.max_request_bytes:
+                    self.record({"event": "request_size_limit", "request_bytes": request_bytes,
+                                 "limit_bytes": self.limits.max_request_bytes})
                     raise HarnessError("context_byte_limit_exceeded")
                 calls += 1
-                self.record({"event": "model_request", "call_index": calls, "payload": detached(packet)})
+                self.record({"event": "model_request", "call_index": calls, "request_bytes": request_bytes,
+                             "payload": detached(packet)})
                 reply = detached(self.provider.generate(packet, min(remaining(), self.limits.request_timeout)))
                 self.record({"event": "model_response", "call_index": calls, "payload": detached(reply)})
                 remaining()
+                if isinstance(reply, dict) and reply.get("status") == "incomplete":
+                    details = reply.get("incomplete_details")
+                    if isinstance(details, dict) and details.get("reason") == "max_output_tokens":
+                        raise HarnessError("model_output_token_limit")
                 if not isinstance(reply, dict) or reply.get("status") != "completed" or not isinstance(reply.get("output"), list):
                     raise HarnessError("model_response_not_completed")
                 measured_usage.append(self._usage(reply.get("usage")))
@@ -92,7 +103,7 @@ class Agent:
                         raise HarnessError("empty_model_answer")
                     result = {"termination": "refused" if refusals else "finished", "answer": answer,
                               "model_calls": calls, "external_calls": external, "usage_by_call": measured_usage,
-                              "returned_model": reply.get("model"), "profile": self.profile.metadata()}
+                              "returned_model": reply.get("model"), "profile": self.profile.metadata(), "catalog": catalog}
                     self.record({"event": "finished", "result": detached(result)})
                     return result
                 if len(tool_calls) != 1 or refusals:

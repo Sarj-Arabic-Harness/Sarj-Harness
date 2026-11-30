@@ -7,6 +7,7 @@ The project requires the harness and any benchmark environment to be developed a
 | `agent.py` | Fresh independent agent loop, context, call ordering, budgets and termination |
 | `provider.py` | Direct Responses HTTP transport; no SDK or Inspect adapter |
 | `profiles.py` | Versioned generic Arabic/English instructions and response language |
+| `catalogs.py` | Select public description text, preserve machine fields and identify matched public inputs by hash |
 | `contracts.py`, `codec.py` | Harness-owned public data types and faithful UTF-8 JSON boundaries |
 | `channel.py` | Serialized external tool/user requests and correlated replies |
 | `cli.py` | Standalone executable, configuration, optional trace and process I/O |
