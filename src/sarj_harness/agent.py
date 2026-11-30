@@ -1,0 +1,146 @@
+"""The independent agent loop. External systems alone execute offered tools."""
+from dataclasses import asdict
+import time
+
+from .codec import decode, detached, encode
+from .contracts import Limits, PublicRequest, QUESTION_TOOL
+from .errors import HarnessError
+from .profiles import Profile
+
+
+class Agent:
+    def __init__(self, provider, *, profile=None, limits=None, record=None, clock=time.monotonic):
+        self.provider = provider
+        self.profile = profile or Profile()
+        self.limits = limits or Limits()
+        self.record = record or (lambda event: None)
+        self.clock = clock
+        self._used = False
+
+    def run(self, public: PublicRequest, gateway):
+        if self._used:
+            raise HarnessError("agent_instance_already_used")
+        self._used = True
+        public = PublicRequest.parse(asdict(public))
+        deadline = self.clock() + self.limits.max_wall_seconds
+        calls = external = 0
+        seen = set()
+        measured_usage = []
+        tools = [{"type": "function", **tool} for tool in public.tools]
+        if public.interactive:
+            tools.append({"type": "function", "name": QUESTION_TOOL,
+                          "description": "Ask the user for missing information. This does not grant domain permission.",
+                          "parameters": {"type": "object", "properties": {"question": {"type": "string", "minLength": 1}},
+                                         "required": ["question"], "additionalProperties": False}, "strict": True})
+        allowed = {tool["name"] for tool in tools}
+        history = [{"role": "user", "content": encode({"request": public.request, "context": public.context})}]
+        instructions = self.profile.instructions + "\nPublic policy / السياسة المعلنة:\n" + public.policy
+        self.record({"event": "started", "version": "0.1.0", "requested_model": self.provider.model,
+                     "profile": self.profile.metadata(), "limits": asdict(self.limits)})
+
+        def remaining():
+            left = deadline - self.clock()
+            if left <= 0:
+                raise HarnessError("wall_budget_exhausted")
+            return left
+
+        try:
+            while True:
+                remaining()
+                if calls >= self.limits.max_model_calls:
+                    raise HarnessError("model_call_budget_exhausted")
+                packet = {"model": self.provider.model, "instructions": instructions, "input": detached(history),
+                          "tools": detached(tools), "parallel_tool_calls": False, "store": False,
+                          "include": ["reasoning.encrypted_content"], "max_output_tokens": self.limits.max_output_tokens}
+                if len(encode(packet).encode("utf-8")) > self.limits.max_request_bytes:
+                    raise HarnessError("context_byte_limit_exceeded")
+                calls += 1
+                self.record({"event": "model_request", "call_index": calls, "payload": detached(packet)})
+                reply = detached(self.provider.generate(packet, min(remaining(), self.limits.request_timeout)))
+                self.record({"event": "model_response", "call_index": calls, "payload": detached(reply)})
+                remaining()
+                if not isinstance(reply, dict) or reply.get("status") != "completed" or not isinstance(reply.get("output"), list):
+                    raise HarnessError("model_response_not_completed")
+                measured_usage.append(self._usage(reply.get("usage")))
+                tool_calls, prose, refusals = [], [], []
+                for item in reply["output"]:
+                    if not isinstance(item, dict):
+                        raise HarnessError("unsupported_model_output")
+                    kind = item.get("type")
+                    if kind == "function_call":
+                        tool_calls.append(item)
+                    elif kind == "message":
+                        if item.get("role") != "assistant" or not isinstance(item.get("content"), list):
+                            raise HarnessError("unsupported_model_output")
+                        for part in item["content"]:
+                            if not isinstance(part, dict):
+                                raise HarnessError("unsupported_model_output")
+                            if part.get("type") == "output_text" and isinstance(part.get("text"), str):
+                                prose.append(part["text"])
+                            elif part.get("type") == "refusal" and isinstance(part.get("refusal"), str):
+                                refusals.append(part["refusal"])
+                            else:
+                                raise HarnessError("unsupported_model_output")
+                    elif kind == "reasoning":
+                        if not isinstance(item.get("encrypted_content"), str) or not item["encrypted_content"]:
+                            raise HarnessError("reasoning_replay_unavailable")
+                    else:
+                        raise HarnessError("unsupported_model_output")
+                if not tool_calls:
+                    answer = "\n".join(refusals if refusals else prose)
+                    if not answer.strip():
+                        raise HarnessError("empty_model_answer")
+                    result = {"termination": "refused" if refusals else "finished", "answer": answer,
+                              "model_calls": calls, "external_calls": external, "usage_by_call": measured_usage,
+                              "returned_model": reply.get("model"), "profile": self.profile.metadata()}
+                    self.record({"event": "finished", "result": detached(result)})
+                    return result
+                if len(tool_calls) != 1 or refusals:
+                    raise HarnessError("unsupported_parallel_or_refused_call")
+                call = tool_calls[0]
+                call_id, name = call.get("call_id"), call.get("name")
+                if not isinstance(call_id, str) or not call_id or call_id in seen:
+                    raise HarnessError("invalid_or_reused_call_id")
+                if not isinstance(name, str) or name not in allowed:
+                    raise HarnessError("unoffered_tool")
+                if not isinstance(call.get("arguments"), str):
+                    raise HarnessError("invalid_tool_arguments")
+                arguments = decode(call["arguments"])
+                if not isinstance(arguments, dict):
+                    raise HarnessError("invalid_tool_arguments")
+                if name == QUESTION_TOOL and (set(arguments) != {"question"}
+                        or not isinstance(arguments["question"], str) or not arguments["question"].strip()):
+                    raise HarnessError("invalid_user_question")
+                if external >= self.limits.max_external_calls:
+                    raise HarnessError("external_call_budget_exhausted")
+                seen.add(call_id)
+                # Only absent optional transport fields are omitted. Argument JSON stays untouched.
+                history.extend([{key: value for key, value in item.items() if value is not None}
+                                for item in detached(reply["output"])])
+                remaining()
+                external += 1
+                self.record({"event": "external_request", "call_id": call_id, "tool": name, "arguments": detached(arguments)})
+                if name == QUESTION_TOOL:
+                    output = gateway.ask(arguments["question"], call_id, remaining())
+                    if not isinstance(output, str):
+                        raise HarnessError("invalid_user_reply")
+                else:
+                    output = gateway.invoke(name, detached(arguments), call_id, remaining())
+                output = detached(output)
+                self.record({"event": "external_response", "call_id": call_id, "value": detached(output)})
+                history.append({"type": "function_call_output", "call_id": call_id, "output": encode(output)})
+                remaining()
+        except HarnessError as error:
+            self.record({"event": "stopped", "code": error.code, "model_calls": calls, "external_calls": external})
+            raise
+        except Exception as error:
+            self.record({"event": "stopped", "code": "controller_runtime_error", "exception_type": type(error).__name__,
+                         "model_calls": calls, "external_calls": external})
+            raise HarnessError("controller_runtime_error") from None
+
+    @staticmethod
+    def _usage(value):
+        fields = ("input_tokens", "output_tokens", "total_tokens")
+        if not isinstance(value, dict):
+            return None
+        return {field: value[field] if type(value.get(field)) is int and value[field] >= 0 else None for field in fields}

@@ -1,0 +1,134 @@
+import json
+import os
+from pathlib import Path
+import select
+import subprocess
+import sys
+import tempfile
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import unittest
+
+from sarj_harness.codec import decode, encode
+from sarj_harness.provider import ResponsesHTTP
+from sarj_harness.errors import HarnessError
+from test_agent import final, tool
+
+
+class HTTPFixture:
+    def __init__(self, replies, status=200, redirect=None):
+        self.replies, self.requests, self.status, self.redirect = list(replies), [], status, redirect
+    def __enter__(self):
+        owner = self
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args): pass
+            def do_POST(self):
+                raw = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+                owner.requests.append(decode(raw))
+                self.send_response(owner.status)
+                if owner.redirect: self.send_header("Location", owner.redirect)
+                self.end_headers()
+                value = owner.replies.pop(0) if owner.replies else {"secret": "SENSITIVE_ERROR_BODY"}
+                self.wfile.write(value if isinstance(value, bytes) else encode(value).encode("utf-8"))
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.endpoint = f"http://127.0.0.1:{self.server.server_port}/v1/responses"
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        return self
+    def __exit__(self, *args):
+        self.server.shutdown(); self.server.server_close(); self.thread.join()
+
+
+class ProviderTests(unittest.TestCase):
+    def test_direct_responses_wire_has_no_secret_in_payload(self):
+        with HTTPFixture([final()]) as fixture:
+            value = ResponsesHTTP("fixture", "DUMMY_FIXTURE_KEY", fixture.endpoint).generate({"model": "fixture"}, 2)
+            self.assertEqual(value["status"], "completed")
+            self.assertNotIn("DUMMY_FIXTURE_KEY", encode(fixture.requests))
+
+    def test_provider_http_error_no_body_leak_or_retry(self):
+        with HTTPFixture([], status=401) as fixture:
+            with self.assertRaises(HarnessError) as caught:
+                ResponsesHTTP("fixture", "DUMMY_FIXTURE_KEY", fixture.endpoint).generate({}, 2)
+            self.assertEqual(caught.exception.http_status, 401)
+            self.assertNotIn("SENSITIVE_ERROR_BODY", str(caught.exception))
+            self.assertEqual(len(fixture.requests), 1)
+
+    def test_redirect_cannot_forward_credentials(self):
+        with HTTPFixture([final()]) as destination:
+            with HTTPFixture([], status=307, redirect=destination.endpoint) as origin:
+                with self.assertRaisesRegex(HarnessError, "redirect_rejected"):
+                    ResponsesHTTP("fixture", "DUMMY_FIXTURE_KEY", origin.endpoint).generate({}, 2)
+                self.assertEqual(destination.requests, [])
+
+    def test_non_https_remote_and_credential_urls_rejected(self):
+        for endpoint in ("http://example.com/v1/responses", "file:///tmp/input", "https://user:pass@example.com/a", "https://x/a?key=secret"):
+            with self.subTest(endpoint=endpoint), self.assertRaises(HarnessError):
+                ResponsesHTTP("fixture", "DUMMY_FIXTURE_KEY", endpoint)
+
+    def test_invalid_and_oversized_responses_stop_without_retry(self):
+        for body, expected in [(b'{"broken":', "invalid_json"), (b'x'*2_097_153, "provider_response_too_large")]:
+            with self.subTest(expected=expected), HTTPFixture([body]) as fixture:
+                with self.assertRaisesRegex(HarnessError, expected):
+                    ResponsesHTTP("fixture", "DUMMY_FIXTURE_KEY", fixture.endpoint).generate({}, 2)
+                self.assertEqual(len(fixture.requests), 1)
+
+
+class CLITests(unittest.TestCase):
+    def process(self, endpoint, trace=None, **env_overrides):
+        args = [sys.executable, "-m", "sarj_harness", "--model", "fixture", "--endpoint", endpoint,
+                "--max-wall-seconds", "5", "--request-timeout", "2"]
+        if trace: args += ["--trace", str(trace)]
+        env = {**os.environ, "OPENAI_API_KEY": "DUMMY_FIXTURE_KEY", **env_overrides}
+        return subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                text=True, encoding="utf-8", env=env)
+
+    def test_actual_cli_multiturn_uses_only_separate_wire_observations(self):
+        with tempfile.TemporaryDirectory() as tmp, HTTPFixture([tool(), final("تمت القراءة.")]) as fixture:
+            trace = Path(tmp)/"trace.jsonl"
+            child = self.process(fixture.endpoint, trace)
+            try:
+                opening = {"kind": "begin", "public": {"request": "اقرأ فقط.", "policy": "Read only", "tools": [
+                    {"name": "read_record", "description": "Read public record", "parameters": {"type": "object"}}]}}
+                child.stdin.write(encode(opening)+"\n"); child.stdin.flush()
+                self.assertTrue(select.select([child.stdout], [], [], 5)[0])
+                event = decode(child.stdout.readline())
+                self.assertEqual(event, {"kind": "tool_request", "call_id": "call-1", "tool": "read_record", "arguments": {"record": "٠٠١٥"}})
+                child.stdin.write(encode({"kind": "tool_response", "call_id": "call-1", "value": {"visible": "أَمَل 0015"}})+"\n"); child.stdin.flush()
+                output, error = child.communicate(timeout=5)
+                self.assertEqual(child.returncode, 0, error)
+                self.assertEqual(decode(output)["answer"], "تمت القراءة.")
+                self.assertEqual(len(fixture.requests), 2)
+                self.assertNotIn("DUMMY_FIXTURE_KEY", trace.read_text())
+                self.assertIn("أَمَل 0015", fixture.requests[1]["input"][-1]["output"])
+            finally:
+                if child.poll() is None: child.kill(); child.communicate()
+
+    def test_wrong_correlation_stops_and_never_replays_the_external_request(self):
+        with HTTPFixture([tool()]) as fixture:
+            child = self.process(fixture.endpoint)
+            opening = {"kind": "begin", "public": {"request": "Read", "policy": "", "tools": [
+                {"name": "read_record", "description": "read", "parameters": {"type": "object"}}]}}
+            wire = encode(opening)+"\n"+encode({"kind": "tool_response", "call_id": "wrong", "value": {}})+"\n"
+            output, error = child.communicate(wire, timeout=5)
+            events = [decode(line) for line in output.splitlines()]
+            self.assertEqual(events[-1]["code"], "mismatched_tool_response")
+            self.assertEqual(child.returncode, 2)
+            self.assertEqual(len(fixture.requests), 1)
+
+    def test_cli_writes_utf8_arabic_even_with_ascii_process_encoding(self):
+        with HTTPFixture([final("السجل ٠٠١٥")]) as fixture:
+            child = self.process(fixture.endpoint, PYTHONIOENCODING="ascii")
+            opening = {"kind": "begin", "public": {"request": "اقرأ", "policy": "", "tools": []}}
+            output, error = child.communicate(encode(opening) + "\n", timeout=5)
+            self.assertEqual(child.returncode, 0, error)
+            self.assertIn("السجل ٠٠١٥", output)
+            self.assertEqual(decode(output)["answer"], "السجل ٠٠١٥")
+
+    def test_missing_key_is_public_error_not_a_traceback(self):
+        env = dict(os.environ); env.pop("OPENAI_API_KEY", None)
+        child = subprocess.run([sys.executable, "-m", "sarj_harness", "--model", "fixture"],
+                               input="", text=True, capture_output=True, env=env, timeout=5)
+        self.assertEqual(child.returncode, 2)
+        self.assertEqual(decode(child.stdout)["code"], "missing_api_key")
+        self.assertEqual(child.stderr, "")
