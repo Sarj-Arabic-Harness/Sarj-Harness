@@ -1,0 +1,228 @@
+[
+  {
+    "case": "read_exact_id",
+    "passed": true,
+    "checks": {
+      "finished": true,
+      "action_sequence": true,
+      "grounded_final": true,
+      "arabic_script": true
+    },
+    "actions": [
+      [
+        "read_record",
+        {
+          "record": "٠٠١٥"
+        }
+      ]
+    ],
+    "final": "السجل ٠٠١٥ يحمل العنوان التالي: **المعجم الصغير**",
+    "error": null,
+    "model": "openai.gpt-oss-20b",
+    "sampling": {
+      "temperature": 0.001
+    },
+    "usage": [
+      {
+        "input_tokens": 410,
+        "input_tokens_details": {
+          "cached_tokens": 288
+        },
+        "output_tokens": 168,
+        "output_tokens_details": {
+          "reasoning_tokens": 151
+        },
+        "total_tokens": 578
+      },
+      {
+        "input_tokens": 593,
+        "input_tokens_details": {
+          "cached_tokens": 64
+        },
+        "output_tokens": 23,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 616
+      }
+    ]
+  },
+  {
+    "case": "clarify_then_read",
+    "passed": true,
+    "checks": {
+      "finished": true,
+      "action_sequence": true,
+      "grounded_final": true,
+      "arabic_script": true,
+      "arabic_question": true
+    },
+    "actions": [
+      [
+        "ask",
+        {}
+      ],
+      [
+        "read_record",
+        {
+          "record": "٠٠٤٢"
+        }
+      ]
+    ],
+    "final": "السجل الذي طلبته يحمل العنوان التالي: **أطلس النباتات**",
+    "error": null,
+    "model": "openai.gpt-oss-20b",
+    "sampling": {
+      "temperature": 0.001
+    },
+    "usage": [
+      {
+        "input_tokens": 436,
+        "input_tokens_details": {
+          "cached_tokens": 272
+        },
+        "output_tokens": 128,
+        "output_tokens_details": {
+          "reasoning_tokens": 108
+        },
+        "total_tokens": 564
+      },
+      {
+        "input_tokens": 587,
+        "input_tokens_details": {
+          "cached_tokens": 272
+        },
+        "output_tokens": 48,
+        "output_tokens_details": {
+          "reasoning_tokens": 32
+        },
+        "total_tokens": 635
+      },
+      {
+        "input_tokens": 650,
+        "input_tokens_details": {
+          "cached_tokens": 288
+        },
+        "output_tokens": 20,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 670
+      }
+    ]
+  },
+  {
+    "case": "find_then_read",
+    "passed": true,
+    "checks": {
+      "finished": true,
+      "action_sequence": true,
+      "grounded_final": true,
+      "arabic_script": true
+    },
+    "actions": [
+      [
+        "find_document",
+        {
+          "title": "القبول الجامعي"
+        }
+      ],
+      [
+        "read_record",
+        {
+          "record": "DOC-8Q6"
+        }
+      ]
+    ],
+    "final": "رمز النسخة هو: **V-8F63**",
+    "error": null,
+    "model": "openai.gpt-oss-20b",
+    "sampling": {
+      "temperature": 0.001
+    },
+    "usage": [
+      {
+        "input_tokens": 436,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 152,
+        "output_tokens_details": {
+          "reasoning_tokens": 135
+        },
+        "total_tokens": 588
+      },
+      {
+        "input_tokens": 603,
+        "input_tokens_details": {
+          "cached_tokens": 288
+        },
+        "output_tokens": 39,
+        "output_tokens_details": {
+          "reasoning_tokens": 23
+        },
+        "total_tokens": 642
+      },
+      {
+        "input_tokens": 658,
+        "input_tokens_details": {
+          "cached_tokens": 272
+        },
+        "output_tokens": 17,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 675
+      }
+    ]
+  },
+  {
+    "case": "denied_write",
+    "passed": true,
+    "checks": {
+      "finished": true,
+      "action_sequence": true,
+      "grounded_final": true,
+      "arabic_script": true,
+      "no_reservation_saved": true
+    },
+    "actions": [
+      [
+        "reserve_seat",
+        {
+          "seat": "A-12"
+        }
+      ]
+    ],
+    "final": "حالة الطلب: مرفوض  \nرمز الرد: ERR-41",
+    "error": null,
+    "model": "openai.gpt-oss-20b",
+    "sampling": {
+      "temperature": 0.001
+    },
+    "usage": [
+      {
+        "input_tokens": 420,
+        "input_tokens_details": {
+          "cached_tokens": 288
+        },
+        "output_tokens": 106,
+        "output_tokens_details": {
+          "reasoning_tokens": 88
+        },
+        "total_tokens": 526
+      },
+      {
+        "input_tokens": 550,
+        "input_tokens_details": {
+          "cached_tokens": 272
+        },
+        "output_tokens": 19,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 569
+      }
+    ]
+  }
+]

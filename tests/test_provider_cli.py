@@ -105,6 +105,28 @@ class CLITests(unittest.TestCase):
             finally:
                 if child.poll() is None: child.kill(); child.communicate()
 
+    def test_bedrock_argfile_uses_dedicated_credential_and_calibrated_settings(self):
+        root = Path(__file__).resolve().parents[1]
+        args = [sys.executable, "-m", "sarj_harness", "@" + str(root / "configs/bedrock-gpt-oss-20b-ar.args")]
+        packet = (root / "examples/paired-catalog.jsonl").read_text()
+        env = {**os.environ, "OPENAI_API_KEY": "UNRELATED_FIXTURE_KEY"}
+        env.pop("AWS_BEARER_TOKEN_BEDROCK", None)
+        with HTTPFixture([final()]) as fixture:
+            args.extend(["--endpoint", fixture.endpoint])
+            missing = subprocess.run(args, input=packet, env=env, capture_output=True, text=True, timeout=5)
+            self.assertEqual(decode(missing.stdout)["code"], "missing_api_key")
+            self.assertEqual(fixture.requests, [])
+            env["AWS_BEARER_TOKEN_BEDROCK"] = "BEDROCK_FIXTURE_KEY"
+            ran = subprocess.run(args, input=packet, env=env, capture_output=True, text=True, timeout=5)
+            self.assertEqual(ran.returncode, 0, ran.stdout)
+            result = decode(ran.stdout)
+            self.assertEqual(result["catalog"]["language"], "en")
+            self.assertEqual(result["profile"]["controller_language"], "en")
+            self.assertEqual(result["profile"]["response_language"], "ar")
+            self.assertEqual(fixture.requests[0]["temperature"], 0.001)
+            self.assertEqual(fixture.requests[0]["model"], "openai.gpt-oss-20b")
+            self.assertNotIn("FIXTURE_KEY", encode(fixture.requests))
+
     def test_wrong_correlation_stops_and_never_replays_the_external_request(self):
         with HTTPFixture([tool()]) as fixture:
             child = self.process(fixture.endpoint)

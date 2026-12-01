@@ -212,6 +212,58 @@ class AgentTests(unittest.TestCase):
         self.assertNotIn("namespace", history[2])
         self.assertEqual(decode(history[2]["arguments"])["optional"], None)
 
+    def test_hosted_reasoning_replayed_only_to_model_and_redacted_from_all_trace_events(self):
+        for fields in (
+            {"content": [{"type": "reasoning_text", "text": "REPLAY_FIXTURE"}], "summary": []},
+            {"encrypted_content": "REPLAY_FIXTURE", "summary": []},
+        ):
+            reply = tool()
+            reasoning = {"type": "reasoning", "id": "r1", **fields}
+            reply["output"].insert(0, reasoning)
+            provider = FakeProvider([reply, final()])
+            events = []
+            result = Agent(provider, record=events.append).run(public(), PublicGateway())
+            self.assertEqual(provider.requests[1]["input"][1], reasoning)
+            self.assertNotIn("REPLAY_FIXTURE", encode([events, result]))
+            self.assertEqual(sum("replay_redacted" in encode(e) for e in events), 2)
+
+    def test_incomplete_reasoning_cannot_dispatch_and_is_redacted(self):
+        for content in ([], [{"type": "summary_text", "text": "REPLAY_FIXTURE"}],
+                        [{"type": "reasoning_text", "text": ""}]):
+            reply, gateway, events = tool(), PublicGateway(), []
+            reply["output"].insert(0, {"type": "reasoning", "content": content})
+            with self.assertRaisesRegex(HarnessError, "reasoning_replay_unavailable"):
+                Agent(FakeProvider([reply]), record=events.append).run(public(), gateway)
+            self.assertFalse(gateway.calls)
+            self.assertNotIn("REPLAY_FIXTURE", encode(events))
+
+    def test_sampling_temperature_is_optional_bounded_and_sent_on_every_call(self):
+        for value in (None, 0, 0.001, 1.0, 2):
+            provider, events = FakeProvider([tool(), final()]), []
+            result = Agent(provider, temperature=value, record=events.append).run(public(), PublicGateway())
+            expected = {} if value is None else {"temperature": value}
+            self.assertEqual(result["sampling"], expected)
+            self.assertEqual(events[0]["sampling"], expected)
+            for request in provider.requests:
+                self.assertEqual({k: request[k] for k in ("temperature",) if k in request}, expected)
+                self.assertNotIn("top_p", request)
+        for value in (-1, 2.01, True, "1", float("nan"), float("inf")):
+            with self.assertRaisesRegex(HarnessError, "invalid_temperature"):
+                Agent(FakeProvider([]), temperature=value)
+
+    def test_reasoning_effort_is_optional_and_replayed_with_each_request(self):
+        for effort in (None, "low", "medium", "high"):
+            provider = FakeProvider([tool(), final()])
+            result = Agent(provider, reasoning_effort=effort).run(public(), PublicGateway())
+            for req in provider.requests:
+                if effort is None:
+                    self.assertNotIn("reasoning", req)
+                else:
+                    self.assertEqual(req["reasoning"], {"effort": effort})
+            self.assertEqual(result["reasoning"], {} if effort is None else {"effort": effort})
+        with self.assertRaisesRegex(HarnessError, "invalid_reasoning_effort"):
+            Agent(FakeProvider([]), reasoning_effort="unknown")
+
     def test_private_top_level_metadata_is_rejected_and_public_copy_is_detached(self):
         with self.assertRaisesRegex(HarnessError, "invalid_public_request"):
             public(evaluation={"gold": "SECRET"})

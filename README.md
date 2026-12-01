@@ -4,6 +4,18 @@ A standalone agent that can follow Arabic instructions, ask for clarification, i
 
 **Why these choices?** The decision record connects each design choice to its source, engineering rationale, test and remaining uncertainty. It covers the Arabic naming evidence, OpenAI and Anthropic implementations, and the separate roles of the harness and benchmark. [Decision record](docs/DECISIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Wire protocol](docs/PROTOCOL.md)
 
+## Tested Arabic configuration
+
+For hosted `openai.gpt-oss-20b` on Bedrock, use the paired-catalog preset below. It selects English controller instructions and tool descriptions, Modern Standard Arabic replies, and temperature `0.001`. In a 24-case confirmation, English and Arabic tool descriptions each completed 19 cases through the final reply. The experiments and individual results are in the [hosted calibration report](reports/2026-12-01/CALIBRATION.md).
+
+From the checkout, with a short-lived Bedrock credential in `AWS_BEARER_TOKEN_BEDROCK`, start the ordinary JSONL process:
+
+```sh
+.venv/bin/sarj-harness @configs/bedrock-gpt-oss-20b-ar.args
+```
+
+The external program supplies the paired `begin` packet and replies to tool or clarification requests. This preset applies to this hosted model. The generic CLI supports independently choosing the controller language, catalog language, response language, sampling temperature and reasoning effort. [Preset](configs/bedrock-gpt-oss-20b-ar.args) · [Paired example](examples/paired-catalog.jsonl)
+
 ## What works
 
 - Independent multi-turn model/tool orchestration and optional user clarification.
@@ -24,7 +36,7 @@ uv pip install --python .venv/bin/python .
 .venv/bin/sarj-harness --help
 ```
 
-The tests use authored engineering fixtures and loopback HTTP. See the current results and wheel-install reproduction commands in the [verification report](reports/2026-11-30/VERIFICATION.md). The [initial verification](reports/2026-11-12/VERIFICATION.md) records the earlier 30-test baseline.
+The tests use authored engineering fixtures and loopback HTTP. See the [current hosted and software results](reports/2026-12-01/CALIBRATION.md) and the [earlier wheel and catalog checks](reports/2026-11-30/VERIFICATION.md). The [initial verification](reports/2026-11-12/VERIFICATION.md) records the earlier 30-test baseline.
 
 ## Run with an external tool system
 

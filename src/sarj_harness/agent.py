@@ -10,8 +10,37 @@ from .errors import HarnessError
 from .profiles import Profile
 
 
+def _trace_packet(packet, field):
+    snapshot = detached(packet)
+    if isinstance(snapshot, dict) and isinstance(snapshot.get(field), list):
+        snapshot[field] = [
+            {"type": "reasoning", "replay_redacted": True}
+            if isinstance(item, dict) and item.get("type") == "reasoning" else item
+            for item in snapshot[field]
+        ]
+    return snapshot
+
+
+def _has_reasoning_replay(item):
+    encrypted = item.get("encrypted_content")
+    if isinstance(encrypted, str) and encrypted:
+        return True
+    parts = item.get("content")
+    return isinstance(parts, list) and bool(parts) and all(
+        isinstance(part, dict) and part.get("type") == "reasoning_text"
+        and isinstance(part.get("text"), str) and bool(part["text"]) for part in parts
+    )
+
+
 class Agent:
-    def __init__(self, provider, *, profile=None, limits=None, catalog_language=None, record=None, clock=time.monotonic):
+    def __init__(self, provider, *, profile=None, limits=None, catalog_language=None, temperature=None,
+                 reasoning_effort=None, record=None, clock=time.monotonic):
+        if temperature is not None and (type(temperature) not in {int, float} or not 0 <= temperature <= 2):
+            raise HarnessError("invalid_temperature")
+        self.temperature = temperature
+        if reasoning_effort not in (None, "low", "medium", "high"):
+            raise HarnessError("invalid_reasoning_effort")
+        self.reasoning_effort = reasoning_effort
         self.provider = provider
         self.profile = profile or Profile()
         self.limits = limits or Limits()
@@ -38,8 +67,11 @@ class Agent:
         allowed = {tool["name"] for tool in tools}
         history = [{"role": "user", "content": encode({"request": public.request, "context": public.context})}]
         instructions = self.profile.instructions + "\nPublic policy / السياسة المعلنة:\n" + public.policy
+        sampling = {} if self.temperature is None else {"temperature": self.temperature}
+        reasoning = {} if self.reasoning_effort is None else {"effort": self.reasoning_effort}
         self.record({"event": "started", "version": __version__, "requested_model": self.provider.model,
-                     "profile": self.profile.metadata(), "catalog": detached(catalog), "limits": asdict(self.limits)})
+                     "profile": self.profile.metadata(), "catalog": detached(catalog), "limits": asdict(self.limits),
+                     "sampling": sampling.copy(), "reasoning": reasoning.copy()})
 
         def remaining():
             left = deadline - self.clock()
@@ -54,7 +86,10 @@ class Agent:
                     raise HarnessError("model_call_budget_exhausted")
                 packet = {"model": self.provider.model, "instructions": instructions, "input": detached(history),
                           "tools": detached(tools), "parallel_tool_calls": False, "store": False,
-                          "include": ["reasoning.encrypted_content"], "max_output_tokens": self.limits.max_output_tokens}
+                          "include": ["reasoning.encrypted_content"], "max_output_tokens": self.limits.max_output_tokens,
+                          **sampling}
+                if reasoning:
+                    packet["reasoning"] = reasoning.copy()
                 request_bytes = len(encode(packet).encode("utf-8"))
                 if request_bytes > self.limits.max_request_bytes:
                     self.record({"event": "request_size_limit", "request_bytes": request_bytes,
@@ -62,9 +97,9 @@ class Agent:
                     raise HarnessError("context_byte_limit_exceeded")
                 calls += 1
                 self.record({"event": "model_request", "call_index": calls, "request_bytes": request_bytes,
-                             "payload": detached(packet)})
+                             "payload": _trace_packet(packet, "input")})
                 reply = detached(self.provider.generate(packet, min(remaining(), self.limits.request_timeout)))
-                self.record({"event": "model_response", "call_index": calls, "payload": detached(reply)})
+                self.record({"event": "model_response", "call_index": calls, "payload": _trace_packet(reply, "output")})
                 remaining()
                 if isinstance(reply, dict) and reply.get("status") == "incomplete":
                     details = reply.get("incomplete_details")
@@ -93,7 +128,7 @@ class Agent:
                             else:
                                 raise HarnessError("unsupported_model_output")
                     elif kind == "reasoning":
-                        if not isinstance(item.get("encrypted_content"), str) or not item["encrypted_content"]:
+                        if not _has_reasoning_replay(item):
                             raise HarnessError("reasoning_replay_unavailable")
                     else:
                         raise HarnessError("unsupported_model_output")
@@ -103,7 +138,8 @@ class Agent:
                         raise HarnessError("empty_model_answer")
                     result = {"termination": "refused" if refusals else "finished", "answer": answer,
                               "model_calls": calls, "external_calls": external, "usage_by_call": measured_usage,
-                              "returned_model": reply.get("model"), "profile": self.profile.metadata(), "catalog": catalog}
+                              "returned_model": reply.get("model"), "profile": self.profile.metadata(), "catalog": catalog,
+                              "sampling": sampling.copy(), "reasoning": reasoning.copy()}
                     self.record({"event": "finished", "result": detached(result)})
                     return result
                 if len(tool_calls) != 1 or refusals:

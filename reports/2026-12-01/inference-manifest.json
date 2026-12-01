@@ -1,0 +1,96 @@
+{
+  "revision": "3e9a71fef7969ce21c2f58c1418bcecfdd396b33",
+  "model": "openai.gpt-oss-20b",
+  "conditions": [
+    "provider-default/1024",
+    "provider-default/2048",
+    "low/1024",
+    "low/2048",
+    "medium/1024",
+    "medium/2048",
+    "high/1024",
+    "high/2048"
+  ],
+  "cases": {
+    "irrelevance_102": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "fd4437c95b58eba9b8097fa419791dda6b254cdae76d0956c21988d207c52f69"
+    },
+    "irrelevance_116": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "4471f0071a8dcf2955e37824103e9eab786d23b8b15c385f03c5b2cd935ffb76"
+    },
+    "irrelevance_6": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "09f516d3e2dd0a30edeb9a58558066a1d317257f30ab20f6badfddfc31b1d687"
+    },
+    "irrelevance_135": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "32a95c06df1e7f63f70c979a09cdc2c5f1b4c5fd7c3ccae5a093246248c8f63e"
+    },
+    "multiple_84": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "73cb216a77f0bf04f878451b3776f2417dfa0afcba63682ba1abf52870998d57"
+    },
+    "multiple_60": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "720b991514ff008daf6a6c2b3bbf77680b2e8512fa93aa2b3ace9a2279d6ab7a"
+    },
+    "simple_python_46": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "7888907e1de373629e2a7da9e67df542e89e59503a37b476a4a5dc87bdd949e1"
+    },
+    "multiple_144": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "0123d2e509f8726ac636d6867082cf82941c1718e0e550818452ceb9e05c6881"
+    },
+    "simple_python_131": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "d627f932cb3f1681fa6a28f9074ce799dc5eef1917017562f984d5aff3084a32"
+    },
+    "simple_python_5": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "d2eee08d20933ef78009df9ebdddee1bec5a3b40202734ea58cce2f0a6b5e3d9"
+    },
+    "multiple_66": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "cc83a41f7727f37dd7a7a5d80951039b8990925b9e86d093d2da20c1f630555b"
+    },
+    "multiple_21": {
+      "phase": "stress",
+      "language_arm": "ar-en-1.0",
+      "source_hash": "9fdec4d6f02752ce36cbcf07aa2ae8060503d0bd1e9da642da2358f4c98034e0"
+    },
+    "simple_python_272": {
+      "phase": "capacity",
+      "language_arm": "en-en-0.001",
+      "source_hash": "2e24790091a429093f985c0ef919e603b1cd1e2c81930bb1091f44de98e0c35d"
+    },
+    "simple_python_115": {
+      "phase": "stress",
+      "language_arm": "ar-en-0.001",
+      "source_hash": "a3ddeb95b5eac64b504b52ce8b5b481c97f0d96486ac2ba3495f50ada4226a70"
+    },
+    "multiple_55": {
+      "phase": "stress",
+      "language_arm": "ar-en-0.001",
+      "source_hash": "d3e1f0f189a08bc2843958a1913b7a89d8e147d65b7d80df7667908fca795b08"
+    },
+    "multiple_49": {
+      "phase": "stress",
+      "language_arm": "ar-ar-1.0",
+      "source_hash": "f27e91d1e7a949820444cc19f073767ac3fda5230bbf1bbacc28dd73feff5ad1"
+    }
+  }
+}
