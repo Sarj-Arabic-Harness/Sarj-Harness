@@ -1,0 +1,110 @@
+{
+  "by_fixed_user_query_language": {
+    "ar": {
+      "cases_with_other_input_changes": 0,
+      "changed_other_fields": 0,
+      "changed_parameters_description": 8714,
+      "changed_response_description": 127,
+      "changed_tool_description": 8855,
+      "matched_tool_positions": 8855,
+      "multi_turn_cases": 800,
+      "referenced_multi_turn_catalogs": 8,
+      "same_executable_name": 8855,
+      "shared_multi_turn_tool_definitions": 129,
+      "single_turn_cases": 3641,
+      "single_turn_tool_offers": 8726
+    },
+    "en": {
+      "cases_with_other_input_changes": 0,
+      "changed_other_fields": 0,
+      "changed_parameters_description": 8714,
+      "changed_response_description": 0,
+      "changed_tool_description": 8855,
+      "matched_tool_positions": 8855,
+      "multi_turn_cases": 800,
+      "referenced_multi_turn_catalogs": 8,
+      "same_executable_name": 8855,
+      "shared_multi_turn_tool_definitions": 129,
+      "single_turn_cases": 3641,
+      "single_turn_tool_offers": 8726
+    }
+  },
+  "category_count": 17,
+  "installed_harness_scalar_control": {
+    "excluded_id_outside_harness_contract": 167,
+    "excluded_outside_flat_scalar_schema_subset": 84,
+    "matched_both_source_catalogs": 149,
+    "source_cases": 400
+  },
+  "reference_action_counts": {
+    "multi_turn_base": {
+      "excluded_turn_count_mismatches": [
+        {
+          "id": "multi_turn_base_154",
+          "query_turns": 5,
+          "reference_turns": 6
+        }
+      ],
+      "listed_calls_per_turn": {
+        "0": 3,
+        "1": 471,
+        "2": 166,
+        "3": 67,
+        "4": 19,
+        "5": 11,
+        "6": 1,
+        "7": 2
+      },
+      "matched_cases": 199,
+      "matched_user_turns": 740
+    },
+    "multi_turn_long_context": {
+      "excluded_turn_count_mismatches": [],
+      "listed_calls_per_turn": {
+        "0": 3,
+        "1": 475,
+        "2": 166,
+        "3": 68,
+        "4": 17,
+        "5": 11,
+        "6": 1,
+        "7": 2,
+        "34": 2
+      },
+      "matched_cases": 200,
+      "matched_user_turns": 745
+    },
+    "multi_turn_miss_func": {
+      "excluded_turn_count_mismatches": [],
+      "listed_calls_per_turn": {
+        "0": 203,
+        "1": 477,
+        "2": 165,
+        "3": 67,
+        "4": 19,
+        "5": 11,
+        "6": 1,
+        "7": 2
+      },
+      "matched_cases": 200,
+      "matched_user_turns": 945
+    },
+    "multi_turn_miss_param": {
+      "excluded_turn_count_mismatches": [],
+      "listed_calls_per_turn": {
+        "0": 203,
+        "1": 477,
+        "2": 165,
+        "3": 67,
+        "4": 19,
+        "5": 11,
+        "6": 1,
+        "7": 2
+      },
+      "matched_cases": 200,
+      "matched_user_turns": 945
+    }
+  },
+  "revision": "3e9a71fef7969ce21c2f58c1418bcecfdd396b33",
+  "upstream": "https://github.com/kubrak94/gorilla"
+}

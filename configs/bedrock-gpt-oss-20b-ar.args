@@ -1,0 +1,16 @@
+--model
+openai.gpt-oss-20b
+--endpoint
+https://bedrock-mantle.us-east-1.api.aws/v1/responses
+--api-key-env
+AWS_BEARER_TOKEN_BEDROCK
+--controller-language
+en
+--catalog-language
+en
+--response-language
+ar
+--temperature
+0.001
+--max-output-tokens
+1024
