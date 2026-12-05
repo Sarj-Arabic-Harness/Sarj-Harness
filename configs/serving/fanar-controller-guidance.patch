@@ -1,0 +1,12 @@
+--- a/fanar-native-history.jinja
++++ b/fanar-native-history.jinja
+@@ -2,3 +2,3 @@
+ {%- if tools %}
+-    {{- "# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
++    {{- "# Tools\n\nFollow the controller instructions about when to call functions and when to wait for a result.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+     {%- for tool in tools %}
+@@ -11,3 +11,3 @@
+ 
+-For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
++Wrap each permitted function call in <tool_call></tool_call> tags. Put the full input object matching that function's parameters inside the transport arguments field. Preserve all declared nesting.
+ <tool_call>

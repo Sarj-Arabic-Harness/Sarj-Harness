@@ -6,8 +6,15 @@ from typing import Protocol
 
 from .codec import detached
 from .errors import HarnessError
+from .model_api import ModelWire
 
 QUESTION_TOOL = "harness_request_user_input"
+
+
+@dataclass(frozen=True)
+class RejectedToolCall:
+    """The executor rejected this attempt without effects and permits correction."""
+    error: dict
 
 
 @dataclass(frozen=True)
@@ -78,4 +85,5 @@ class ExternalGateway(Protocol):
 
 class Provider(Protocol):
     model: str
+    wire: ModelWire
     def generate(self, payload: dict, timeout: float) -> dict: ...

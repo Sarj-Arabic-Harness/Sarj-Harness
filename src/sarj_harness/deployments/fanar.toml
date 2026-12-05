@@ -1,0 +1,25 @@
+name = "fanar"
+provider = "responses"
+model = "QCRI/Fanar-2-27B-Instruct"
+revision = "074005040e9c3511b1c43b4298bef09908285534"
+endpoint_env = "SARJ_FANAR_ENDPOINT"
+api_key_env = "SARJ_FANAR_API_KEY"
+
+[serving]
+software = "vLLM 0.30.0"
+image_digest = "sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
+context_tokens = 65536
+tool_parser = "hermes"
+tool_envelope = "vllm-hermes-json"
+structured_outputs = { backend = "xgrammar", enable_in_reasoning = true }
+reasoning_parser = "qwen3"
+template = "fanar-native-history.jinja"
+tokenizer = "model revision; no separate override recorded"
+template_sha256 = "44fb02d5ccbed6e9e678308a7e0b4878e5f379a10421a7d0425e413fc2525c0b"
+template_kwargs = { no_thinking = true, enable_thinking = false }
+historical_output_limit = 4096
+
+[evidence]
+artifact = "standalone-domain250-native-20261203/serving.json"
+model_source = "https://huggingface.co/QCRI/Fanar-2-27B-Instruct/tree/074005040e9c3511b1c43b4298bef09908285534"
+observed = "December archived Responses turns"

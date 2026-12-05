@@ -171,13 +171,13 @@ def drive(public, flags, observe):
             child.wait(timeout=15)
         if not final:
             raise RuntimeError("CLI exited without a final/error packet")
-        events = [json.loads(s) for s in trace.read_text().splitlines()]
+        events = [json.loads(s) for s in trace.read_text().splitlines()] if trace.exists() else []
     return final, events
 
 
-def trial(job, *, output_limit=MAX_OUTPUT, effort=None, capture_settings=False):
+def trial(job, *, output_limit=MAX_OUTPUT, effort=None, capture_settings=False, model_flags=None, settings=None):
     phase, cid, case, arm = job
-    controller, catalog, temp = ARMS[arm]
+    controller, catalog, temp = ARMS[arm] if settings is None else settings
     sent = []
 
     def observe(event):
@@ -187,28 +187,42 @@ def trial(job, *, output_limit=MAX_OUTPUT, effort=None, capture_settings=False):
         return {"kind": "tool_response", "call_id": event["call_id"],
                 "value": {"status": "observed_only", "executed": False, "receipt": case["receipt"]}}
 
-    flags = ["--model", MODEL, "--endpoint", ENDPOINT, "--api-key-env", "AWS_BEARER_TOKEN_BEDROCK",
+    route = model_flags or ["--model", MODEL, "--endpoint", ENDPOINT, "--api-key-env", "AWS_BEARER_TOKEN_BEDROCK"]
+    flags = [*route,
              "--controller-language", controller, "--catalog-language", catalog, "--response-language", "ar",
-             "--temperature", str(temp), "--max-model-calls", "2", "--max-external-calls", "1",
+             "--max-model-calls", "2", "--max-external-calls", "1",
              "--max-output-tokens", str(output_limit), "--max-request-bytes", str(MAX_REQUEST_BYTES)]
+    if temp is not None:
+        flags.extend(["--temperature", str(temp)])
     if effort is not None:
         flags.extend(["--reasoning-effort", effort])
     final, events = drive(case["public"], flags, observe)
     responses = [e["payload"] for e in events if e["event"] == "model_response"]
     requests = [e for e in events if e["event"] == "model_request"]
-    started = next(e for e in events if e["event"] == "started")
-    assert started["sampling"] == {"temperature": temp}
+    started = next((e for e in events if e["event"] == "started"), None)
+    if started is None:
+        if not final.get("code"):
+            raise ValueError("Missing start event for a completed run")
+        started = {"catalog": {}, "profile": {}}
+    else:
+        assert started["sampling"] == ({} if temp is None else {"temperature": temp})
     result = {"phase": phase, "case": cid, "category": case["category"], "arm": arm,
-            "public_sha256": started["catalog"]["comparison_input_sha256"],
-            "catalog_sha256": started["catalog"]["effective_sha256"], "prompt_sha256": started["profile"]["prompt_sha256"],
+            "public_sha256": started["catalog"].get("comparison_input_sha256"),
+            "catalog_sha256": started["catalog"].get("effective_sha256"), "prompt_sha256": started["profile"].get("prompt_sha256"),
+            "effective_instructions_sha256": started["profile"].get("effective_instructions_sha256"),
+            "tool_guidance_version": started["profile"].get("tool_guidance_version"),
             "calls": sent, **grade(case, sent, final), "termination": final.get("termination"),
             "error": final.get("code"), "http": final.get("http_status"),
             "requests": len(requests), "request_bytes": [r["request_bytes"] for r in requests],
             "models": sorted({r["model"] for r in responses if r.get("model")}),
-            "usage": [{k: r.get("usage", {}).get(k) for k in ("input_tokens", "output_tokens")} for r in responses]}
+            "usage": [{k: (r.get("usage") or {}).get(k) for k in ("input_tokens", "output_tokens")} for r in responses]}
     if capture_settings:
         result["reported_settings"] = [{"temperature": r.get("temperature"),
                                         "effort": (r.get("reasoning") or {}).get("effort")} for r in responses]
+    if model_flags is not None:
+        result["model_api"] = started.get("model_api")
+        result["answer"] = final.get("answer")
+        result["usage"] = [e["usage"] for e in events if e["event"] == "assistant_turn"]
     return result
 
 

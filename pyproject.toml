@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sarj-agent-harness"
-version = "0.3.0"
+version = "0.5.0.dev3"
 description = "Independent Arabic-configurable agent harness with external tool execution"
 requires-python = ">=3.11"
 dependencies = []
@@ -14,3 +14,6 @@ sarj-harness = "sarj_harness.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+sarj_harness = ["deployments/*.toml"]
