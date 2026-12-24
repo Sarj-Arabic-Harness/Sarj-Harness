@@ -79,8 +79,13 @@ def _shape(schema, depth=0):
     return " ".join(filter(None, parts)) or "…"
 
 
-def tool_guidance(tools, language):
+def tool_guidance(tools, language, *, compact=False):
     if not tools:
         return EMPTY[language]
+    if compact:
+        return {
+            "en": "Call at most one function, following its native schema exactly. Wait for the result before continuing.",
+            "ar": "استدعِ دالة واحدة على الأكثر وفق مخططها المعروض بدقة وانتظر النتيجة قبل المتابعة.",
+        }[language]
     rows = [f"{tool['name']}  {_shape(tool['parameters'])}" for tool in tools]
     return "\n".join([GUIDE[language], *rows])

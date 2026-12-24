@@ -13,6 +13,7 @@ from .deployment import load_deployment
 from .errors import HarnessError
 from .profiles import Profile, WORKFLOW_GUIDANCE
 from .provider import create_provider, provider_names
+from .workflow import FEATURES, WorkflowOptions
 
 
 def main(argv=None):
@@ -34,9 +35,22 @@ def main(argv=None):
     parser.add_argument("--temperature", type=float, help="Sampling temperature from 0 to 2; omitted uses the provider default")
     parser.add_argument("--reasoning-effort", choices=["low", "medium", "high"],
                         help="Optional reasoning effort for compatible hosted models")
-    parser.add_argument("--provider", help="Model API adapter (default: responses). See --list-providers")
-    parser.add_argument("--user-reply-mode", choices=["tool-result", "user-message"], default="tool-result",
-                        help="Render an actual clarification reply as a correlated result or as its own user message")
+    api = parser.add_mutually_exclusive_group()
+    api.add_argument("--provider", help="Model API adapter (default: responses). See --list-providers")
+    api.add_argument("--provider-api", choices=["responses", "anthropic-messages"],
+                     help="Legacy hosted adapter selection. Bedrock Messages requires --endpoint.")
+    parser.add_argument("--workflow", choices=["baseline", "assisted"], default="baseline",
+                        help="Use the original loop or all public workflow aids with user-role delivery")
+    parser.add_argument("--workflow-feature", action="append", choices=sorted(FEATURES), default=[],
+                        help="Enable a single aid on the baseline (repeatable)")
+    parser.add_argument("--without-workflow-feature", action="append", choices=sorted(FEATURES), default=[],
+                        help="Disable a single aid on the assisted profile (repeatable)")
+    parser.add_argument("--user-reply-mode", choices=["tool-result", "user-message"],
+                        help="Override the workflow's delivery of actual clarification replies")
+    parser.add_argument("--review-once", action="store_true",
+                        help="Opt in to one logged, budgeted pre-dispatch revision of a conflicting or malformed draft")
+    parser.add_argument("--compact-guide", action="store_true",
+                        help="Omit redundant prompt layouts and retain every native schema and history event")
     parser.add_argument("--endpoint", help="API endpoint for the selected provider")
     parser.add_argument("--api-key-env", help="Name of the credential variable for this endpoint")
     parser.add_argument("--allow-unauthenticated-loopback", action="store_true",
@@ -49,6 +63,11 @@ def main(argv=None):
     parser.add_argument("--max-request-bytes", type=int, default=Limits.max_request_bytes)
     parser.add_argument("--trace", type=Path, help="New UTF-8 JSONL trace file; existing files are never overwritten")
     args = parser.parse_args(argv)
+    if args.provider_api:
+        if args.provider_api == "anthropic-messages" and not args.endpoint:
+            parser.error("--provider-api anthropic-messages requires --endpoint")
+        args.provider = args.provider_api
+        args.api_key_env = args.api_key_env or "OPENAI_API_KEY"
     if args.check_catalogs and (args.trace or args.catalog_language):
         parser.error("--check-catalogs checks both languages without writing a run trace")
     sys.stdout.reconfigure(encoding="utf-8", errors="strict", newline="\n")
@@ -58,6 +77,7 @@ def main(argv=None):
     channel = JsonlChannel(sys.stdin.fileno(), sys.stdout)
     trace = None
     try:
+        workflow = WorkflowOptions.resolve(args.workflow, args.workflow_feature, args.without_workflow_feature)
         profile = Profile(args.controller_language, args.response_language, args.reply_grounding, args.workflow_guidance)
         limits = Limits(args.max_model_calls, args.max_external_calls, args.max_output_tokens,
                         args.max_wall_seconds, args.request_timeout, args.max_request_bytes)
@@ -78,7 +98,8 @@ def main(argv=None):
             default_keys = {"responses": "OPENAI_API_KEY", "chat-completions": "OPENAI_API_KEY",
                             "anthropic-messages": "ANTHROPIC_API_KEY"}
             key_env = args.api_key_env or default_keys.get(args.provider)
-            key = os.environ.get(key_env, "") if key_env else ""
+            # Explicit anonymous runs must never forward ambient cloud credentials.
+            key = "" if args.allow_unauthenticated_loopback else os.environ.get(key_env or "", "")
             provider = create_provider(args.provider, args.model, args.endpoint, key,
                                        allow_unauthenticated_loopback=args.allow_unauthenticated_loopback)
         if args.trace is not None:
@@ -105,6 +126,7 @@ def main(argv=None):
         result = Agent(provider, profile=profile, limits=limits, catalog_language=args.catalog_language,
                        temperature=args.temperature, reasoning_effort=args.reasoning_effort, record=record,
                        provider_name=args.provider, user_reply_mode=args.user_reply_mode,
+                       workflow=workflow, review_once=args.review_once, compact_guide=args.compact_guide,
                        deployment=deployment).run(opening["public"], channel)
         channel.send({"kind": "final", **confirmation, **result})
         return 0

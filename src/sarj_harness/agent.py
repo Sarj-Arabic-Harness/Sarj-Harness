@@ -10,8 +10,11 @@ from .contracts import Limits, PublicRequest, QUESTION_TOOL, RejectedToolCall
 from .errors import HarnessError
 from .profiles import Profile
 from .model_api import TurnRequest
+from .observations import history_items, observe
 from .provider import wire_for
+from .review import communication_mismatch
 from .tool_guidance import VERSION as TOOL_GUIDANCE_VERSION, tool_guidance
+from .workflow import Workflow, WorkflowOptions
 
 
 @dataclass(frozen=True)
@@ -24,7 +27,21 @@ class Action:
 @dataclass(frozen=True)
 class FinalReply:
     termination: str
-    answer: str
+    answer: object
+
+
+def _review(decision, workflow, tools, invalid_terminal):
+    if isinstance(decision, Action):
+        if workflow.repeats_conflict(decision.name, decision.arguments):
+            return "review_conflict"
+        name, draft = decision.name, decision.arguments
+    elif decision.termination == "finished":
+        name, draft = None, decision.answer
+    else:
+        return None
+    if invalid_terminal or communication_mismatch(name, draft, tools, workflow.protocol, workflow.final_tool):
+        return "review_format"
+    return None
 
 
 def decide_turn(items, allowed, seen):
@@ -58,7 +75,7 @@ def decide_turn(items, allowed, seen):
 class Agent:
     def __init__(self, provider, *, profile=None, limits=None, catalog_language=None, temperature=None,
                  reasoning_effort=None, record=None, clock=time.monotonic, provider_name=None,
-                 user_reply_mode="tool-result", deployment=None):
+                 user_reply_mode=None, deployment=None, workflow="baseline", review_once=False, compact_guide=False):
         if temperature is not None and (type(temperature) not in {int, float} or not 0 <= temperature <= 2):
             raise HarnessError("invalid_temperature")
         self.temperature = temperature
@@ -68,6 +85,13 @@ class Agent:
         self.provider = provider
         self.wire = wire_for(provider, deployment)
         self.provider_name = provider_name or self.wire.name
+        self.workflow = workflow if isinstance(workflow, WorkflowOptions) else WorkflowOptions.resolve(workflow)
+        if type(review_once) is not bool or type(compact_guide) is not bool:
+            raise HarnessError("invalid_workflow")
+        self.review_once = review_once
+        self.compact_guide = compact_guide
+        if user_reply_mode is None:
+            user_reply_mode = "user-message" if self.workflow.mode == "assisted" else "tool-result"
         if user_reply_mode not in ("tool-result", "user-message"):
             raise HarnessError("invalid_user_reply_mode")
         self.user_reply_mode = user_reply_mode
@@ -94,7 +118,7 @@ class Agent:
                           "description": "Ask the user for missing information. This does not grant domain permission.",
                           "parameters": {"type": "object", "properties": {"question": {"type": "string", "minLength": 1}},
                                          "required": ["question"], "additionalProperties": False}, "strict": True})
-        allowed = {tool["name"] for tool in tools}
+        workflow = Workflow(self.workflow, public, self.profile.controller_language)
         required = set()
         if tools:
             required.add("tools")
@@ -116,15 +140,25 @@ class Agent:
                      "required_capabilities": sorted(required), "user_reply_mode": self.user_reply_mode}
         if self.deployment:
             model_api["deployment"] = self.deployment.receipt()
-        guide = tool_guidance(tools, self.profile.controller_language)
-        instructions = self.profile.instructions + "\n" + guide + "\nPublic policy / السياسة المعلنة:\n" + public.policy
-        profile = {**self.profile.metadata(), "tool_guidance_version": TOOL_GUIDANCE_VERSION,
-                   "effective_instructions_sha256": sha256(instructions.encode("utf-8")).hexdigest()}
+
+        def controller(active):
+            guide = tool_guidance(active, self.profile.controller_language, compact=self.compact_guide)
+            if public.final_tool and any(t["name"] == public.final_tool for t in active):
+                if self.profile.controller_language == "ar":
+                    guide += f"\nلإنهاء المهمة استخدم {public.final_tool} مع الإجابة في content دون نص مصاحب."
+                else:
+                    guide += f"\nTo submit use {public.final_tool} with the answer in content and no accompanying prose."
+            return self.profile.instructions + "\n" + guide + "\nPublic policy / السياسة المعلنة:\n" + public.policy
+
+        instructions = controller(tools)
+        profile = {**self.profile.metadata(), "tool_guidance_version": (
+            "native-only-v1" if self.compact_guide else TOOL_GUIDANCE_VERSION)}
+        if workflow.features or self.workflow.mode != "baseline" or self.review_once:
+            profile["workflow"] = {**self.workflow.metadata(), "review_once": self.review_once}
+        if public.final_tool:
+            profile["final_tool"] = public.final_tool
         sampling = {} if self.temperature is None else {"temperature": self.temperature}
         reasoning = {} if self.reasoning_effort is None else {"effort": self.reasoning_effort}
-        self.record({"event": "started", "version": __version__, "requested_model": self.provider.model,
-                     "profile": dict(profile), "catalog": detached(catalog), "limits": asdict(self.limits),
-                     "sampling": sampling.copy(), "reasoning": reasoning.copy(), "model_api": detached(model_api)})
 
         def remaining():
             left = deadline - self.clock()
@@ -132,12 +166,34 @@ class Agent:
                 raise HarnessError("wall_budget_exhausted")
             return left
 
+        revision = None
+        review_available = self.review_once
         try:
             while True:
                 remaining()
                 if calls >= self.limits.max_model_calls:
                     raise HarnessError("model_call_budget_exhausted")
-                turn = TurnRequest(self.provider.model, instructions, detached(history), detached(tools),
+                active = workflow.available(tools)
+                allowed = {tool["name"] for tool in active}
+                prompt = instructions if active == tools else controller(active)
+                adaptive = bool(workflow.features or revision)
+                if adaptive:
+                    advice, cues, index = workflow.advice(active, self.limits.max_model_calls - calls,
+                                                          self.limits.max_external_calls - external, revision)
+                    revision = None
+                    if advice:
+                        prompt += "\n" + advice
+                digest = sha256(prompt.encode("utf-8")).hexdigest()
+                if not calls:
+                    profile["effective_instructions_sha256"] = digest
+                    self.record({"event": "started", "version": __version__, "requested_model": self.provider.model,
+                                 "profile": detached(profile), "catalog": detached(catalog), "limits": asdict(self.limits),
+                                 "sampling": sampling.copy(), "reasoning": reasoning.copy(), "model_api": detached(model_api)})
+                if adaptive:
+                    self.record({"event": "workflow_turn", "call_index": calls + 1, "cues": cues,
+                                 "index": detached(index), "available_tools": sorted(allowed),
+                                 "instructions_sha256": digest})
+                turn = TurnRequest(self.provider.model, prompt, detached(history), detached(active),
                                    self.limits.max_output_tokens, self.temperature, self.reasoning_effort)
                 packet = self.wire.request(turn)
                 request_bytes = len(encode(packet).encode("utf-8"))
@@ -148,7 +204,12 @@ class Agent:
                 calls += 1
                 self.record({"event": "model_request", "call_index": calls, "request_bytes": request_bytes,
                              "payload": self.wire.trace_request(packet)})
-                reply = detached(self.provider.generate(packet, min(remaining(), self.limits.request_timeout)))
+                started = self.clock()
+                try:
+                    reply = detached(self.provider.generate(packet, min(remaining(), self.limits.request_timeout)))
+                finally:
+                    self.record({"event": "provider_timing", "call_index": calls,
+                                 "elapsed_seconds": max(0, self.clock() - started)})
                 self.record({"event": "model_response", "call_index": calls, "payload": self.wire.trace_response(reply)})
                 remaining()
                 response = self.wire.response(reply)
@@ -157,16 +218,36 @@ class Agent:
                 self.record({"event": "assistant_turn", "call_index": calls, "returned_model": response.model,
                              "stop_reason": response.stop_reason, "usage": usage, "items": detached(response.items)})
                 check_text = getattr(self.wire, "text_dispatch_error", None)
-                if tools and check_text:
+                if active and check_text:
                     error = check_text(response.items)
                     if error:
                         raise HarnessError(error)
                 decision = decide_turn(response.items, allowed, seen)
+                if isinstance(decision, FinalReply) and decision.termination == "finished" and not workflow.permits_final():
+                    raise HarnessError("final_not_allowed")
+                terminal = isinstance(decision, Action) and decision.name == public.final_tool
+                invalid_terminal = terminal and (set(decision.arguments) != {"content"} or any(
+                    item["kind"] == "text" and item["text"].strip() for item in response.items))
+                if review_available and calls < self.limits.max_model_calls:
+                    revision = _review(decision, workflow, active, invalid_terminal)
+                    if revision:
+                        # The draft remains in assistant_turn. It never becomes a
+                        # receipt, a dispatched action or free additional budget.
+                        review_available = False
+                        self.record({"event": "draft_withheld", "call_index": calls, "reason": revision})
+                        continue
+                delivery = {}
+                if terminal:
+                    if invalid_terminal:
+                        raise HarnessError("invalid_final_tool_call")
+                    delivery = {"final_delivery": "tool", "call_id": decision.call_id}
+                    decision = FinalReply("finished", decision.arguments["content"])
                 if isinstance(decision, FinalReply):
                     result = {"termination": decision.termination, "answer": decision.answer,
                               "model_calls": calls, "external_calls": external, "usage_by_call": measured_usage,
                               "returned_model": response.model, "profile": dict(profile), "catalog": catalog,
-                              "sampling": sampling.copy(), "reasoning": reasoning.copy(), "model_api": detached(model_api)}
+                              "sampling": sampling.copy(), "reasoning": reasoning.copy(), "model_api": detached(model_api),
+                              **delivery}
                     self.record({"event": "finished", "result": detached(result)})
                     return result
                 call_id, name, arguments = decision.call_id, decision.name, decision.arguments
@@ -178,6 +259,7 @@ class Agent:
                 external += 1
                 self.record({"event": "external_request", "call_id": call_id, "tool": name, "arguments": detached(arguments)})
                 rejected = False
+                external_started = self.clock()
                 if name == QUESTION_TOOL:
                     output = gateway.ask(arguments["question"], call_id, remaining())
                     if not isinstance(output, str):
@@ -191,12 +273,17 @@ class Agent:
                         self.record({"event": "tool_rejected", "call_id": call_id, "error": detached(output.error)})
                         output = {"status": "rejected_no_effect", "error": output.error}
                 output = detached(output)
-                self.record({"event": "external_response", "call_id": call_id, "value": detached(output)})
-                if name == QUESTION_TOOL and self.user_reply_mode == "user-message":
-                    history.append(self.wire.tool_result(call_id, encode({"user_reply_received": True})))
-                    history.append(self.wire.user_input(output))
-                else:
-                    history.append(self.wire.tool_result(call_id, encode(output), is_error=rejected))
+                self.record({"event": "external_response", "call_id": call_id, "value": detached(output),
+                             "elapsed_seconds": max(0, self.clock() - external_started)})
+                split = self.user_reply_mode == "user-message"
+                event = observe(name, output, split_user=split, rejected=rejected,
+                                bridge=workflow.bridge and (split or bool(workflow.features) or self.review_once))
+                if workflow.features or self.review_once:
+                    workflow.observe(decision, event, rejected, calls)
+                if name != QUESTION_TOOL:
+                    for reply_text in event.replies:
+                        self.record({"event": "user_reply_received", "call_id": call_id, "reply": reply_text})
+                history.extend(history_items(self.wire, call_id, event, rejected))
                 remaining()
         except HarnessError as error:
             self.record({"event": "stopped", "code": error.code, "model_calls": calls, "external_calls": external,

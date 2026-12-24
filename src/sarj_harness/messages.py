@@ -6,13 +6,13 @@ from .model_api import ModelTurn, TurnRequest
 
 class MessagesWire:
     name = "anthropic-messages"
-    capabilities = frozenset({"tools", "strict_tools", "temperature"})
+    capabilities = frozenset({"tools", "strict_tools", "temperature", "reasoning_effort"})
 
     def user_input(self, content):
         return {"role": "user", "content": [{"type": "text", "text": content}]}
 
     def request(self, turn: TurnRequest):
-        if turn.reasoning_effort is not None or (turn.temperature is not None and turn.temperature > 1):
+        if turn.temperature is not None and turn.temperature > 1:
             raise HarnessError("unsupported_provider_capability")
         messages = []
         for message in turn.history:
@@ -32,6 +32,8 @@ class MessagesWire:
             packet.update(tools=decls, tool_choice={"type": "auto", "disable_parallel_tool_use": True})
         if turn.temperature is not None:
             packet["temperature"] = turn.temperature
+        if turn.reasoning_effort is not None:
+            packet["output_config"] = {"effort": turn.reasoning_effort}
         return packet
 
     def response(self, raw):

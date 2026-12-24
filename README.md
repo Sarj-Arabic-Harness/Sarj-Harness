@@ -1,5 +1,9 @@
 # Sarj Harness
 
+**0.6.0.dev1** · [Hosted and localhost quickstart](docs/WORKFLOWS.md) · [Offline workflow comparison](docs/COMPARISON.md) · [Installed-package verification](reports/2026-12-24/VERIFICATION.md)
+
+Use `--workflow assisted` to track public decisions and evidence, handle changes to the user's request, and receive targeted feedback on rejected actions. The baseline remains the default. The optional `--review-once` experiment is separate and consumes model budget. A caller still owns authorization, execution and scoring.
+
 A standalone agent that can follow Arabic instructions, ask for clarification, invoke tools over multiple turns and reply in Modern Standard Arabic. The harness runs the model loop. An external system executes actions, owns permissions and state, and evaluates the outcome. They exchange UTF-8 JSONL. The harness package has zero third-party runtime dependencies.
 
 **Why these choices?** The decision record connects each design choice to its source, engineering rationale, test and remaining uncertainty. It covers the Arabic naming evidence, OpenAI and Anthropic implementations, and the separate roles of the harness and benchmark. [Decision record](docs/DECISIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Wire protocol](docs/PROTOCOL.md)
@@ -20,10 +24,10 @@ The external program supplies the paired `begin` packet and replies to tool or c
 
 - Independent multi-turn model/tool orchestration and optional user clarification.
 - New generic MSA Arabic and English controller profiles, with separate response-language selection and recorded prompt hashes. Arabic semantic approval remains pending.
-- Direct hosted Responses API transport, preserving tool names, schemas, Unicode strings, IDs and native call IDs. Explicit `strict` selection; no hidden schema normalization or argument repair.
+- Responses, Chat Completions and Anthropic Messages transports over HTTPS or local loopback. Native IDs, schemas and Arabic values are preserved.
 - Model-call, external-call, output-token, request-size and wall-clock checks. Unknown usage remains unknown; no dollar-cost guarantee is inferred.
 - Original public replies and errors retained, optional UTF-8 traces, no automatic request retry or replay of uncertain external actions.
-- A fresh agent instance per run. No domain-state reset, policy-based authorization engine, benchmark grading, model launching or local inference.
+- A fresh agent instance per run. A local model is served by a separate process. The harness never launches models or a benchmark.
 
 ## Install and test independently
 
@@ -67,6 +71,6 @@ This offline check verifies the allowed description fields and prints the two ca
 
 The caller supplies only public request/context, policy and tool definitions. It must keep private evaluator material out of that public payload. Tools and permissions, including consent, are enforced externally. `finished` means the model delivered an answer; it is not proof that an environment outcome is correct.
 
-Current support is text plus sequential function calls over a Responses-compatible endpoint. Streaming, parallel calls, native hosted tools, direct Anthropic transport and MCP transport are not implemented. New provider implementations can satisfy the harness-owned provider interface independently. Tool names must already be API-compatible; this version rejects unsupported names instead of silently aliasing them. Full tool-argument JSON Schema validation remains the external executor's responsibility; the harness checks declaration shape, offered names, JSON validity and correlation.
+The model loop supports text and sequential native calls. For Bedrock’s Anthropic Messages API use `--provider-api anthropic-messages --model us.anthropic.claude-sonnet-5-5 --endpoint https://bedrock-runtime.us-east-1.amazonaws.com/anthropic/v1/messages --api-key-env AWS_BEARER_TOKEN_BEDROCK`. Signed thinking blocks stay in memory for replay and are redacted in the native Messages trace. Streaming, parallel calls, provider-hosted tools and MCP transport are outside this interface. Tool names must be API-compatible. The external executor owns full JSON Schema validation. See [protocol details](docs/PROTOCOL.md).
 
 Profiles are AI-authored drafts. Compaction, dialect detection, semantic grading and a new RTL viewer are deferred. Full public history is retained with explicit overflow/failure behavior. HTTP timeout is a socket timeout plus elapsed-time checks; arbitrary trusted Python callbacks cannot be forcibly preempted. An ordinary process is not a security sandbox for malicious host code. No environment, simulator or benchmark-validity claim is made.

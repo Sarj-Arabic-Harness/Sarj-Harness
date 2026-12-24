@@ -1,5 +1,5 @@
 """Harness-owned public wire types. No imports from another project."""
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 import math
 import re
 from typing import Protocol
@@ -49,11 +49,18 @@ class PublicRequest:
     tools: list
     context: object = None
     interactive: bool = False
+    final_tool: str | None = None
+
+    def as_packet(self):
+        packet = asdict(self)
+        if self.final_tool is None:
+            del packet["final_tool"]
+        return packet
 
     @classmethod
     def parse(cls, payload):
         value = detached(payload)
-        if not isinstance(value, dict) or set(value) - {"request", "policy", "tools", "context", "interactive"}:
+        if not isinstance(value, dict) or set(value) - {"request", "policy", "tools", "context", "interactive", "final_tool"}:
             raise HarnessError("invalid_public_request")
         if not isinstance(value.get("request"), str) or not value["request"].strip():
             raise HarnessError("invalid_public_request")
@@ -75,7 +82,15 @@ class PublicRequest:
             seen.add(tool["name"])
             # Explicit false prevents Responses from silently choosing strict-schema normalization.
             tools.append({**tool, "strict": tool.get("strict", False)})
-        return cls(value["request"], value["policy"], tools, value.get("context"), value.get("interactive", False))
+        terminal = value.get("final_tool")
+        if "final_tool" in value:
+            schema = next((t["parameters"] for t in tools if t["name"] == terminal), {})
+            fields = schema.get("properties")
+            if (not isinstance(fields, dict) or set(fields) != {"content"}
+                    or not isinstance(fields["content"], (dict, bool)) or schema.get("required") != ["content"]):
+                raise HarnessError("invalid_final_tool_declaration")
+        return cls(value["request"], value["policy"], tools, value.get("context"),
+                   value.get("interactive", False), terminal)
 
 
 class ExternalGateway(Protocol):

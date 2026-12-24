@@ -1,5 +1,15 @@
 # Public JSONL protocol v1
 
+## Workflow extensions in 0.6
+
+The optional `public.final_tool` names an offered function with exactly one declared required property, `content`. Its native call returns a final packet containing the typed `answer`, `final_delivery` set to `tool` and the original `call_id`. Supplying accompanying prose or extra fields is invalid. Without this explicit designation, a function named `sarj_final` is still sent to the executor as a normal tool request. The caller validates the final value either way.
+
+When the initial public context declares `protocol.allowed_actions`, the caller may deliver a tool-response value containing precisely `messages`, `clock` and `protocol`. A business response must contain one correlated tool receipt. The outer caller is responsible for matching host-side IDs and communicating genuine events. An external question can instead deliver `public_messages`. A hosted tool response with a subsequent user update can supply `tool_result` and `subsequent_public_messages`. With user-role delivery a contiguous suffix of user text is moved after the correlated result exactly once. Its original position is marked in the model-facing receipt. Interleaved events retain their original order inside the receipt. Never supply raw third-party content as a caller envelope.
+
+For a definite no-effect rejection the caller can answer with a `tool_error` packet carrying `call_id`, `disposition` of `correctable` and an `error` object with a nonempty `code`. A `terminal` disposition stops the run. Use `unknown_commit` if the effect is uncertain. The harness never automatically repeats an external call. The [workflow options](WORKFLOWS.md) document additional model guidance and the separately enabled one-draft review.
+
+## Standard exchange
+
 UTF-8, one JSON value per newline. Stdout is protocol output only. This is a newly defined harness-owned interface, not MCP or a benchmark task schema. A separate external program implements its side without importing any harness code. There are no executable function objects in the wire format.
 
 Start one process per run. The first stdin line is:

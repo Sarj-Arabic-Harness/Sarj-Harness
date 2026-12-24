@@ -1,5 +1,5 @@
 """Select caller-supplied tool prose without changing executable schema fields."""
-from dataclasses import asdict, replace
+from dataclasses import replace
 from hashlib import sha256
 
 from .codec import detached, encode
@@ -58,7 +58,7 @@ def prepare_request(payload, language=None):
     if language not in (None, "ar", "en"):
         raise HarnessError("invalid_catalog_language")
     if isinstance(payload, PublicRequest):
-        payload = asdict(payload)
+        payload = payload.as_packet()
     if not isinstance(payload, dict) or "arabic_descriptions" not in payload:
         public = PublicRequest.parse(payload)
         if language is not None:
@@ -71,7 +71,7 @@ def prepare_request(payload, language=None):
     public = PublicRequest.parse(canonical)
     arabic = _arabic_catalog(public.tools, translations)
     # Include both alternatives and all public inputs. Map order in the overlay cannot affect this digest.
-    comparison = fingerprint([asdict(public), arabic])
+    comparison = fingerprint([public.as_packet(), arabic])
     if language == "ar":
         public = replace(public, tools=arabic)
     return public, {"language": language or "en", "effective_sha256": fingerprint(public.tools),
