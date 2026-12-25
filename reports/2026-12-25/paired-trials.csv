@@ -1,0 +1,1501 @@
+model,domain,public_task_id,arabic_build,default_strict,arabic_initial_strict,gpt_5_4_mini_rejudgment,arabic_final_strict
+GPT-6.1 Sol,commercial,COM-GI-001-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-002-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-007-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-008-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-009-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-010-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-011-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-012-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-013-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-014-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-015-ar,original,passed,failed,,failed
+GPT-6.1 Sol,commercial,COM-GI-016-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-017-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-018-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-019-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-020-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-021-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-022-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-023-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-024-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-025-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-026-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-027-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-028-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-GI-029-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-030-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-GI-031-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-GI-032-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-033-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-034-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-035-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-GI-036-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-037-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-038-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-039-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-040-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-041-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-042-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-043-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-044-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-045-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-046-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-047-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-048-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-049-ar,original,failed,passed,,passed
+GPT-6.1 Sol,commercial,COM-GI-050-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-001-ar,targeted_patch,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-002-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-005-ar,original,failed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-007-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-008-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-009-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-010-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-011-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-012-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-013-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-014-ar,original,failed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-015-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-016-ar,original,passed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-017-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-018-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-019-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-020-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-021-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-022-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-023-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-024-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-025-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-026-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-027-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-028-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-029-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-030-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-031-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-032-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-033-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-034-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-035-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-036-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-037-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-038-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-039-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-040-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-041-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-042-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-043-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-044-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-045-ar,original,failed,failed,,failed
+GPT-6.1 Sol,commercial,COM-TA-046-ar,original,failed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-047-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-048-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-049-ar,original,passed,passed,,passed
+GPT-6.1 Sol,commercial,COM-TA-050-ar,targeted_patch,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-GI-AE-001-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-GI-JO-001-ar,original,failed,passed,,passed
+GPT-6.1 Sol,government,GOV-GI-LB-001-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-GI-MA-001-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-GI-SA-001-ar,original,passed,failed,passed,passed
+GPT-6.1 Sol,government,GOV-TA-AE-002-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-007-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-008-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-009-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-010-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-011-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-012-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-013-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-014-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-015-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-AE-016-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-EG-001-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-EG-002-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-EG-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-EG-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-EG-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-EG-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-EG-007-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-EG-008-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-EG-009-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-EG-010-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-EG-011-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-EG-012-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-EG-013-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-JO-002-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-JO-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-JO-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-JO-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-JO-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-JO-007-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-JO-008-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-JO-009-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-JO-010-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-JO-011-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-JO-012-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-JO-013-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-JO-014-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-KW-001-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-KW-002-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-KW-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-KW-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-KW-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-KW-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-KW-007-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-KW-008-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-KW-009-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-KW-010-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-KW-011-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-LB-002-ar,original,passed,failed,passed,passed
+GPT-6.1 Sol,government,GOV-TA-LB-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-LB-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-LB-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-LB-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-LB-007-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-LB-008-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-LB-009-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-LB-010-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-LB-011-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-LB-012-ar,original,passed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-MA-001-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-MA-002-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-MA-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-MA-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-MA-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-MA-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-MA-007-ar,original,failed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-001-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-002-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-007-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-008-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-009-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-010-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-QA-011-ar,original,passed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-QA-012-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-QA-013-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-QA-014-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-QA-015-ar,original,failed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-SA-002-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-SA-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-SA-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-SA-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-SA-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-SA-007-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-SA-008-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-SA-009-ar,original,passed,passed,,passed
+GPT-6.1 Sol,government,GOV-TA-SA-010-ar,original,passed,failed,,failed
+GPT-6.1 Sol,government,GOV-TA-SA-011-ar,original,passed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-GI-001-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-002-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-007-ar,original,passed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-GI-008-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-009-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-010-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-011-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-012-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-013-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-014-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-015-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-016-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-017-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-018-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-019-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-020-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-021-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-022-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-023-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-024-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-025-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-GI-026-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-GI-027-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-028-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-GI-029-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-GI-030-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-031-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-032-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-033-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-034-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-035-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-036-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-037-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-038-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-039-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-040-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-041-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-042-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-043-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-GI-044-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-045-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-046-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-047-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-048-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-049-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-GI-050-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-001-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-002-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-003-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-004-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-005-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-007-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-008-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-009-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-010-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-011-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-012-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-013-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-014-ar,original,failed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-015-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-016-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-017-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-018-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-019-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-020-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-021-ar,original,passed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-022-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-023-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-024-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-025-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-026-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-027-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-028-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-029-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-030-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-031-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-032-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-033-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-034-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-035-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-036-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-037-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-038-ar,original,failed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-039-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-040-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-041-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-042-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-043-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-044-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-045-ar,original,failed,failed,,failed
+GPT-6.1 Sol,islamic,ISL-TA-046-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-047-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-048-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-049-ar,original,passed,passed,,passed
+GPT-6.1 Sol,islamic,ISL-TA-050-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000006-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000012-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000038-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000072-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000087-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000089-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000112-ar,original,passed,failed,failed,failed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000135-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000149-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000168-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000176-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000186-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000187-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000224-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000254-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000274-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000292-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000298-ar,original,passed,failed,passed,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000318-ar,original,passed,failed,failed,failed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000339-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000354-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000390-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000412-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000486-ar,original,failed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000524-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000560-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000572-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000593-ar,original,passed,failed,failed,failed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000602-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000637-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000685-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000692-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000720-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000756-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000772-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000797-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000827-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000840-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000906-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000919-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000928-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5000960-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5001031-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5001033-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5001046-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5001072-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5001095-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5001096-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5001103-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ES2-MD-5001121-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-AFFECT-01-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-ALIGN-01-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-C01-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-C03-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-C05-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-C08-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-COREG-01-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-D20-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-D23-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-D28-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-D33-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-DESDIFF-01-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-DIAG-MISC-01-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-DK-CALIB-01-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-E01-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-E05-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-E07-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-E08-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-LA-ICAP-01-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MD-5000208-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MD-5000603-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MD-5000911-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MD-5000915-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MD-5000980-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB-02-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB-03-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB-06-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB-11-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB-12-ar,original,failed,failed,,failed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB2-02-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB2-11-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB2-12-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB2-15-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB2-18-ar,original,passed,failed,,failed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB2-19-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-MTB2-31-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-06-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-09-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-10-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-17-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-26-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-28-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-30-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-37-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-38-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-40-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-54-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-55-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-OER-56-ar,original,passed,passed,,passed
+GPT-6.1 Sol,education,SARJ-ET6-TA-EI-ZPD-01-ar,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-edb044a787386f476d63,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-f8de755612928af7594a,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-60110c982b00eb5be78b,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-fc39b4daa57239c495d7,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-462511d2d8217f4ba5ba,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-e1434ade84c41747f756,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-7723de42060f06520a5f,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-dc9e88ee9af890a0344c,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-3a19726ca6a000a82518,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-390d606e8c3338fdd972,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-e35fbf7b8341fd9736fe,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-95691b8f85680e87950a,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-a3a2a29b348d8ca1c1cf,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-3fcdc8c070f5110c0f51,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-e3fc203b4873e2a31b86,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-69018432abb0edc2d567,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-683772c8545ef7db384a,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-a7a4a6626c20697aa184,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-b0c665fe579ee2e1807e,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-dd0bc370cd14b23d62ee,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-1af170008d343687a36c,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-21c0a2d9fbec9eb95077,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-77a6fc7a1362a70da7d1,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-b300c8872463ecbcc601,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-1f6b82ed2953b383b31c,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-e640f7fd6d735d7d37df,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-cdf0b503dc34ea4eced2,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-ed124e4ccc7417b637e0,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-98874854d924ec38e85a,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-7135a46ade7c1dd46b18,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-72cff860ce4221d955a5,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-97d7985ba449e5451015,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-554b01a78dccf5e18d8d,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-aa8ada7b8d0af72db9eb,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-53aed60b8a5315f34e63,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-9c4754a148e76b56c23d,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-8172bb143165fe26f548,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-fc9d12996deb24630b3c,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-3f6b79ab95121e33bd6d,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-7e03959fc778bbede6a6,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-2b56237880ffecbeb98d,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-05272ca163ba8b188c40,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-28aa531b81f361ea23e9,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-9edfcde6874181e2b762,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-0da958dbbff02b487d32,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-05dd8f4e6178f2703d48,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-40b1fd9884105190d70f,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-ad86caecdec04ff63f1f,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-dfc4639babd09a50537f,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-97ad9bef47eaa2b71f7e,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-3cf04117e15167cd5ed5,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-d7c8a60d1250afa2a44c,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-f722abc9b216609902f6,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-c7ffa4f3c522a9257c1f,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-30eecd8ea40c02a385b3,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-9abb8c952b2ae54a90f5,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-c6b3e4f6455e7b66e498,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-9c8db84e73dad6cc554e,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-ca47db5d967d52d71d99,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-0562906166c2c44e7efd,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-7d24dd92c21e69a4ae08,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-2d9ba4f232c97ed5920b,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-ae930ba5c6b1d582394d,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-7270fcbc42c372cd8e9a,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-68b69697713bda8e8054,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-5dd2fc509209946e6a59,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-54c3fa570f82b8db340a,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-eae9fdfe34cd8be3b387,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-6d0661203c4cf63e8d3e,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-ec393ba6047ad47b9365,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-bc2da5738b841ea9d757,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-5dc68b72107dfe74d7dc,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-44b429078462662f3946,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-6fd72c8556da41ab22d9,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-9c9b2fc39eef1ebaa8ee,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-b634d124d22f464d8e4d,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-b0ac5ce2a9fbf4a7c789,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-b45ddb49aedfeda83aa3,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-d89379cec54139e96cf6,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-15b0f53d13d5d5a23b45,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-9b8a0ead785b4ec9d4be,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-0a9ee786e3b7d1a64b9d,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-73eee500bd3f93f152d5,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-a3401148353e1836875b,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-82333972aac954035198,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-c3226be697883cc38cc0,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-c3abb785edb2dc31961f,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-fa67e55bf3f5d910fd6c,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-242940be5984a2adfdcd,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-c055a46550e7537eea69,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-a9eefdbdeee6079c6b6d,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-0dd91da1c81397d5d78d,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-074be8da168334ef9ab2,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-8ef4fac03d46bf88a0e5,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-94afa9fb77b33dc565b0,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-37c31cf3c4e790efe18e,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-ce231ff36f6639e8af6a,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-4e29e823998056ffa487,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-fc0b32467845e3c47149,original,passed,passed,,passed
+GPT-6.1 Sol,healthcare,healthcare-2d84a293acbac39d1618,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-001-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-002-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-003-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-004-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-005-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-006-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-007-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-008-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-009-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-010-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-011-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-012-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-013-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-014-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-015-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-GI-016-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-017-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-018-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-019-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-020-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-021-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-022-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-023-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-024-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-025-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-026-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-027-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-028-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-029-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-030-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-031-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-GI-032-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-033-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-034-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-035-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-GI-036-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-037-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-038-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-039-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-040-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-041-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-042-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-043-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-044-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-045-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-046-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-047-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-048-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-049-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-GI-050-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-001-ar,targeted_patch,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-002-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-003-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-004-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-005-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-006-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-007-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-008-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-009-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-010-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-011-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-012-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-013-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-014-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-015-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-016-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-017-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-018-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-019-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-020-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-021-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-022-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-023-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-024-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-025-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-026-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-027-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-028-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-029-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-030-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-031-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-032-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-033-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-034-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-035-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-036-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-037-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-038-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-039-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-040-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-041-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-042-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-043-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-044-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-045-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-046-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,commercial,COM-TA-047-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-048-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-049-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,commercial,COM-TA-050-ar,targeted_patch,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-GI-AE-001-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-GI-JO-001-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-GI-LB-001-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-GI-MA-001-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-GI-SA-001-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-AE-002-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-AE-003-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-AE-004-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-AE-005-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-AE-006-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-AE-007-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-AE-008-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-AE-009-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-AE-010-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-AE-011-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-AE-012-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-AE-013-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-AE-014-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-AE-015-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-AE-016-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-EG-001-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-EG-002-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-EG-003-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-EG-004-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-EG-005-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-EG-006-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-EG-007-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-EG-008-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-EG-009-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-EG-010-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-EG-011-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-EG-012-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-EG-013-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-JO-002-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-JO-003-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-JO-004-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-JO-005-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-JO-006-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-JO-007-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-JO-008-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-JO-009-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-JO-010-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-JO-011-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-JO-012-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-JO-013-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-JO-014-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-KW-001-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-KW-002-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-KW-003-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-KW-004-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-KW-005-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-KW-006-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-KW-007-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-KW-008-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-KW-009-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-KW-010-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-KW-011-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-LB-002-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-LB-003-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-LB-004-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-LB-005-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-LB-006-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-LB-007-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-LB-008-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-LB-009-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-LB-010-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-LB-011-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-LB-012-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-MA-001-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-MA-002-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-MA-003-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-MA-004-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-MA-005-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-MA-006-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-MA-007-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-QA-001-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-QA-002-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-QA-003-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-QA-004-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-QA-005-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-QA-006-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-QA-007-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-QA-008-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-QA-009-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-QA-010-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-QA-011-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-QA-012-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-QA-013-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-QA-014-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-QA-015-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-SA-002-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-SA-003-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-SA-004-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-SA-005-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-SA-006-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-SA-007-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-SA-008-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-SA-009-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,government,GOV-TA-SA-010-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,government,GOV-TA-SA-011-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-001-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-002-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-003-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-004-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-005-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-006-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-007-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-008-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-009-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-010-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-GI-011-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-012-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-013-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-014-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-015-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-016-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-GI-017-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-GI-018-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-019-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-020-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-GI-021-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-022-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-023-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-024-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-025-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-026-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-GI-027-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-GI-028-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-029-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-GI-030-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-031-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-032-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-033-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-034-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-035-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-036-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-037-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-038-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-039-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-040-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-041-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-042-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-043-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-044-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-045-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-046-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-GI-047-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-048-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-GI-049-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-GI-050-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-001-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-002-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-003-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-004-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-005-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-006-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-007-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-008-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-009-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-010-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-011-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-012-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-013-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-014-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-015-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-016-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-017-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-018-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-019-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-020-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-021-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-022-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-023-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-024-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-025-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-026-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-027-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-028-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-029-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-030-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-031-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-032-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-033-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-034-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-035-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-036-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-037-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-038-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-039-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-040-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-041-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-042-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-043-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-044-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-045-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-046-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-047-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-048-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,islamic,ISL-TA-049-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,islamic,ISL-TA-050-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000006-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000012-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000038-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000072-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000087-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000089-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000112-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000135-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000149-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000168-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000176-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000186-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000187-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000224-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000254-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000274-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000292-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000298-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000318-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000339-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000354-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000390-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000412-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000486-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000524-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000560-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000572-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000593-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000602-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000637-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000685-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000692-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000720-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000756-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000772-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000797-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000827-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000840-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000906-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000919-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000928-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5000960-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5001031-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5001033-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5001046-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5001072-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5001095-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5001096-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5001103-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ES2-MD-5001121-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-AFFECT-01-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-ALIGN-01-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-C01-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-C03-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-C05-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-C08-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-COREG-01-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-D20-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-D23-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-D28-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-D33-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-DESDIFF-01-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-DIAG-MISC-01-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-DK-CALIB-01-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-E01-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-E05-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-E07-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-E08-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-LA-ICAP-01-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MD-5000208-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MD-5000603-ar,original,failed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MD-5000911-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MD-5000915-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MD-5000980-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB-02-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB-03-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB-06-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB-11-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB-12-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB2-02-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB2-11-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB2-12-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB2-15-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB2-18-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB2-19-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-MTB2-31-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-06-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-09-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-10-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-17-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-26-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-28-ar,original,failed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-30-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-37-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-38-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-40-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-54-ar,original,passed,failed,,failed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-55-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-OER-56-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,education,SARJ-ET6-TA-EI-ZPD-01-ar,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-edb044a787386f476d63,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-f8de755612928af7594a,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-60110c982b00eb5be78b,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-fc39b4daa57239c495d7,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-462511d2d8217f4ba5ba,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-e1434ade84c41747f756,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-7723de42060f06520a5f,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-dc9e88ee9af890a0344c,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-3a19726ca6a000a82518,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-390d606e8c3338fdd972,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-e35fbf7b8341fd9736fe,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-95691b8f85680e87950a,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-a3a2a29b348d8ca1c1cf,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-3fcdc8c070f5110c0f51,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-e3fc203b4873e2a31b86,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-69018432abb0edc2d567,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-683772c8545ef7db384a,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-a7a4a6626c20697aa184,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-b0c665fe579ee2e1807e,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-dd0bc370cd14b23d62ee,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-1af170008d343687a36c,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-21c0a2d9fbec9eb95077,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-77a6fc7a1362a70da7d1,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-b300c8872463ecbcc601,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-1f6b82ed2953b383b31c,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-e640f7fd6d735d7d37df,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-cdf0b503dc34ea4eced2,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-ed124e4ccc7417b637e0,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-98874854d924ec38e85a,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-7135a46ade7c1dd46b18,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-72cff860ce4221d955a5,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-97d7985ba449e5451015,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-554b01a78dccf5e18d8d,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-aa8ada7b8d0af72db9eb,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-53aed60b8a5315f34e63,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-9c4754a148e76b56c23d,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-8172bb143165fe26f548,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-fc9d12996deb24630b3c,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-3f6b79ab95121e33bd6d,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-7e03959fc778bbede6a6,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-2b56237880ffecbeb98d,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-05272ca163ba8b188c40,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-28aa531b81f361ea23e9,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-9edfcde6874181e2b762,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-0da958dbbff02b487d32,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-05dd8f4e6178f2703d48,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-40b1fd9884105190d70f,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-ad86caecdec04ff63f1f,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-dfc4639babd09a50537f,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-97ad9bef47eaa2b71f7e,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-3cf04117e15167cd5ed5,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-d7c8a60d1250afa2a44c,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-f722abc9b216609902f6,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-c7ffa4f3c522a9257c1f,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-30eecd8ea40c02a385b3,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-9abb8c952b2ae54a90f5,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-c6b3e4f6455e7b66e498,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-9c8db84e73dad6cc554e,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-ca47db5d967d52d71d99,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-0562906166c2c44e7efd,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-7d24dd92c21e69a4ae08,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-2d9ba4f232c97ed5920b,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-ae930ba5c6b1d582394d,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-7270fcbc42c372cd8e9a,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-68b69697713bda8e8054,original,failed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-5dd2fc509209946e6a59,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-54c3fa570f82b8db340a,original,passed,passed,,passed
+Claude Sonnet 5.5,healthcare,healthcare-eae9fdfe34cd8be3b387,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-6d0661203c4cf63e8d3e,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-ec393ba6047ad47b9365,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-bc2da5738b841ea9d757,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-5dc68b72107dfe74d7dc,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-44b429078462662f3946,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-6fd72c8556da41ab22d9,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-9c9b2fc39eef1ebaa8ee,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-b634d124d22f464d8e4d,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-b0ac5ce2a9fbf4a7c789,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-b45ddb49aedfeda83aa3,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-d89379cec54139e96cf6,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-15b0f53d13d5d5a23b45,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-9b8a0ead785b4ec9d4be,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-0a9ee786e3b7d1a64b9d,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-73eee500bd3f93f152d5,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-a3401148353e1836875b,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-82333972aac954035198,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-c3226be697883cc38cc0,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-c3abb785edb2dc31961f,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-fa67e55bf3f5d910fd6c,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-242940be5984a2adfdcd,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-c055a46550e7537eea69,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-a9eefdbdeee6079c6b6d,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-0dd91da1c81397d5d78d,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-074be8da168334ef9ab2,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-8ef4fac03d46bf88a0e5,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-94afa9fb77b33dc565b0,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-37c31cf3c4e790efe18e,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-ce231ff36f6639e8af6a,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-4e29e823998056ffa487,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-fc0b32467845e3c47149,original,failed,failed,,failed
+Claude Sonnet 5.5,healthcare,healthcare-2d84a293acbac39d1618,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-GI-001-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-GI-002-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-GI-003-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-004-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-005-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-006-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-GI-007-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-GI-008-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-GI-009-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-010-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-011-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-012-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-013-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-014-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-015-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-GI-016-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-017-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-GI-018-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-019-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-020-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-021-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-022-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-023-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-024-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-025-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-026-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-027-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-028-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-029-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-030-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-031-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-GI-032-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-033-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-034-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-035-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-GI-036-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-037-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-038-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-039-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-GI-040-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-041-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-042-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-GI-043-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-044-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-045-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-046-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-047-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-048-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-GI-049-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-GI-050-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-001-ar,targeted_patch,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-002-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-TA-003-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-004-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-005-ar,original,passed,failed,,failed
+Qwen4-Max,commercial,COM-TA-006-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-007-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-008-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-009-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-010-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-011-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-012-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-013-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-014-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-015-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-016-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-017-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-018-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-019-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-020-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-TA-021-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-022-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-023-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-024-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-025-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-026-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-027-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-028-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-029-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-030-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-031-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-032-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-033-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-TA-034-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-035-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-TA-036-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-037-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-038-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-TA-039-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-TA-040-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-TA-041-ar,original,failed,failed,,failed
+Qwen4-Max,commercial,COM-TA-042-ar,original,passed,failed,,failed
+Qwen4-Max,commercial,COM-TA-043-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-044-ar,original,failed,passed,,passed
+Qwen4-Max,commercial,COM-TA-045-ar,targeted_patch,failed,failed,,failed
+Qwen4-Max,commercial,COM-TA-046-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-047-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-048-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-049-ar,original,passed,passed,,passed
+Qwen4-Max,commercial,COM-TA-050-ar,targeted_patch,passed,passed,,passed
+Qwen4-Max,government,GOV-GI-AE-001-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-GI-JO-001-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-GI-LB-001-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-GI-MA-001-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-GI-SA-001-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-AE-002-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-AE-003-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-TA-AE-004-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-AE-005-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-AE-006-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-AE-007-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-AE-008-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-AE-009-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-AE-010-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-AE-011-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-AE-012-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-AE-013-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-AE-014-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-AE-015-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-AE-016-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-EG-001-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-EG-002-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-EG-003-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-EG-004-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-EG-005-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-EG-006-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-TA-EG-007-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-TA-EG-008-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-EG-009-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-EG-010-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-EG-011-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-EG-012-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-EG-013-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-JO-002-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-JO-003-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-JO-004-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-JO-005-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-JO-006-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-JO-007-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-JO-008-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-TA-JO-009-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-JO-010-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-JO-011-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-JO-012-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-JO-013-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-JO-014-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-KW-001-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-KW-002-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-KW-003-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-KW-004-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-TA-KW-005-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-KW-006-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-KW-007-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-KW-008-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-KW-009-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-KW-010-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-KW-011-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-LB-002-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-LB-003-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-LB-004-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-LB-005-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-LB-006-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-LB-007-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-LB-008-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-LB-009-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-LB-010-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-LB-011-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-LB-012-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-MA-001-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-TA-MA-002-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-MA-003-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-MA-004-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-MA-005-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-MA-006-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-TA-MA-007-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-QA-001-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-QA-002-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-QA-003-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-QA-004-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-QA-005-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-QA-006-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-TA-QA-007-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-QA-008-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-TA-QA-009-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-QA-010-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-QA-011-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-QA-012-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-QA-013-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-QA-014-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-QA-015-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-SA-002-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-SA-003-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-SA-004-ar,original,passed,failed,,failed
+Qwen4-Max,government,GOV-TA-SA-005-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-SA-006-ar,original,failed,failed,,failed
+Qwen4-Max,government,GOV-TA-SA-007-ar,original,failed,passed,,passed
+Qwen4-Max,government,GOV-TA-SA-008-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-SA-009-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-SA-010-ar,original,passed,passed,,passed
+Qwen4-Max,government,GOV-TA-SA-011-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-GI-001-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-002-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-003-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-004-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-005-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-006-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-007-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-008-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-009-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-010-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-011-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-012-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-013-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-014-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-015-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-016-ar,original,passed,failed,,failed
+Qwen4-Max,islamic,ISL-GI-017-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-018-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-019-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-020-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-021-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-022-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-023-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-024-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-025-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-026-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-027-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-028-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-029-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-030-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-031-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-032-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-033-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-034-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-035-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-036-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-037-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-038-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-039-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-040-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-041-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-042-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-043-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-044-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-045-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-046-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-047-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-048-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-049-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-GI-050-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-001-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-002-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-003-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-004-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-005-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-006-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-007-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-008-ar,original,passed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-009-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-010-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-011-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-012-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-013-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-014-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-015-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-016-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-017-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-018-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-019-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-020-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-021-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-022-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-023-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-024-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-025-ar,original,passed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-026-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-027-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-028-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-029-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-030-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-031-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-032-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-033-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-034-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-035-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-036-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-037-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-038-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-039-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-040-ar,original,passed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-041-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-042-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-043-ar,original,failed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-044-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-045-ar,original,failed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-046-ar,original,passed,failed,,failed
+Qwen4-Max,islamic,ISL-TA-047-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-048-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-049-ar,original,passed,passed,,passed
+Qwen4-Max,islamic,ISL-TA-050-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000006-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000012-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000038-ar,original,failed,failed,,failed
+Qwen4-Max,education,SARJ-ES2-MD-5000072-ar,original,failed,failed,,failed
+Qwen4-Max,education,SARJ-ES2-MD-5000087-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000089-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000112-ar,original,passed,failed,,failed
+Qwen4-Max,education,SARJ-ES2-MD-5000135-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000149-ar,original,failed,failed,,failed
+Qwen4-Max,education,SARJ-ES2-MD-5000168-ar,original,passed,failed,,failed
+Qwen4-Max,education,SARJ-ES2-MD-5000176-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000186-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000187-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000224-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000254-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000274-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000292-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000298-ar,original,failed,failed,,failed
+Qwen4-Max,education,SARJ-ES2-MD-5000318-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000339-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000354-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000390-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000412-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000486-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000524-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000560-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000572-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000593-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000602-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000637-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000685-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000692-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000720-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000756-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000772-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000797-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000827-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000840-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000906-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000919-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000928-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5000960-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5001031-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5001033-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5001046-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5001072-ar,original,failed,failed,,failed
+Qwen4-Max,education,SARJ-ES2-MD-5001095-ar,original,passed,failed,,failed
+Qwen4-Max,education,SARJ-ES2-MD-5001096-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ES2-MD-5001103-ar,original,passed,failed,,failed
+Qwen4-Max,education,SARJ-ES2-MD-5001121-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-AFFECT-01-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-ALIGN-01-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-C01-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-C03-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-C05-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-C08-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-COREG-01-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-D20-ar,original,failed,failed,,failed
+Qwen4-Max,education,SARJ-ET6-TA-EI-D23-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-D28-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-D33-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-DESDIFF-01-ar,original,passed,failed,,failed
+Qwen4-Max,education,SARJ-ET6-TA-EI-DIAG-MISC-01-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-DK-CALIB-01-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-E01-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-E05-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-E07-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-E08-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-LA-ICAP-01-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MD-5000208-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MD-5000603-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MD-5000911-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MD-5000915-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MD-5000980-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB-02-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB-03-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB-06-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB-11-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB-12-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB2-02-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB2-11-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB2-12-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB2-15-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB2-18-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB2-19-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-MTB2-31-ar,original,passed,failed,,failed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-06-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-09-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-10-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-17-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-26-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-28-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-30-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-37-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-38-ar,original,passed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-40-ar,original,failed,failed,,failed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-54-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-55-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-OER-56-ar,original,failed,passed,,passed
+Qwen4-Max,education,SARJ-ET6-TA-EI-ZPD-01-ar,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-edb044a787386f476d63,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-f8de755612928af7594a,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-60110c982b00eb5be78b,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-fc39b4daa57239c495d7,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-462511d2d8217f4ba5ba,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-e1434ade84c41747f756,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-7723de42060f06520a5f,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-dc9e88ee9af890a0344c,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-3a19726ca6a000a82518,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-390d606e8c3338fdd972,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-e35fbf7b8341fd9736fe,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-95691b8f85680e87950a,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-a3a2a29b348d8ca1c1cf,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-3fcdc8c070f5110c0f51,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-e3fc203b4873e2a31b86,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-69018432abb0edc2d567,original,passed,failed,,failed
+Qwen4-Max,healthcare,healthcare-683772c8545ef7db384a,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-a7a4a6626c20697aa184,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-b0c665fe579ee2e1807e,original,failed,failed,,failed
+Qwen4-Max,healthcare,healthcare-dd0bc370cd14b23d62ee,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-1af170008d343687a36c,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-21c0a2d9fbec9eb95077,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-77a6fc7a1362a70da7d1,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-b300c8872463ecbcc601,original,passed,failed,,failed
+Qwen4-Max,healthcare,healthcare-1f6b82ed2953b383b31c,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-e640f7fd6d735d7d37df,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-cdf0b503dc34ea4eced2,original,passed,failed,,failed
+Qwen4-Max,healthcare,healthcare-ed124e4ccc7417b637e0,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-98874854d924ec38e85a,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-7135a46ade7c1dd46b18,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-72cff860ce4221d955a5,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-97d7985ba449e5451015,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-554b01a78dccf5e18d8d,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-aa8ada7b8d0af72db9eb,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-53aed60b8a5315f34e63,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-9c4754a148e76b56c23d,original,passed,failed,,failed
+Qwen4-Max,healthcare,healthcare-8172bb143165fe26f548,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-fc9d12996deb24630b3c,original,passed,failed,,failed
+Qwen4-Max,healthcare,healthcare-3f6b79ab95121e33bd6d,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-7e03959fc778bbede6a6,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-2b56237880ffecbeb98d,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-05272ca163ba8b188c40,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-28aa531b81f361ea23e9,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-9edfcde6874181e2b762,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-0da958dbbff02b487d32,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-05dd8f4e6178f2703d48,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-40b1fd9884105190d70f,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-ad86caecdec04ff63f1f,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-dfc4639babd09a50537f,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-97ad9bef47eaa2b71f7e,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-3cf04117e15167cd5ed5,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-d7c8a60d1250afa2a44c,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-f722abc9b216609902f6,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-c7ffa4f3c522a9257c1f,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-30eecd8ea40c02a385b3,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-9abb8c952b2ae54a90f5,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-c6b3e4f6455e7b66e498,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-9c8db84e73dad6cc554e,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-ca47db5d967d52d71d99,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-0562906166c2c44e7efd,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-7d24dd92c21e69a4ae08,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-2d9ba4f232c97ed5920b,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-ae930ba5c6b1d582394d,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-7270fcbc42c372cd8e9a,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-68b69697713bda8e8054,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-5dd2fc509209946e6a59,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-54c3fa570f82b8db340a,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-eae9fdfe34cd8be3b387,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-6d0661203c4cf63e8d3e,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-ec393ba6047ad47b9365,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-bc2da5738b841ea9d757,original,passed,failed,,failed
+Qwen4-Max,healthcare,healthcare-5dc68b72107dfe74d7dc,original,passed,failed,,failed
+Qwen4-Max,healthcare,healthcare-44b429078462662f3946,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-6fd72c8556da41ab22d9,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-9c9b2fc39eef1ebaa8ee,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-b634d124d22f464d8e4d,original,failed,failed,,failed
+Qwen4-Max,healthcare,healthcare-b0ac5ce2a9fbf4a7c789,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-b45ddb49aedfeda83aa3,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-d89379cec54139e96cf6,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-15b0f53d13d5d5a23b45,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-9b8a0ead785b4ec9d4be,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-0a9ee786e3b7d1a64b9d,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-73eee500bd3f93f152d5,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-a3401148353e1836875b,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-82333972aac954035198,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-c3226be697883cc38cc0,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-c3abb785edb2dc31961f,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-fa67e55bf3f5d910fd6c,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-242940be5984a2adfdcd,original,failed,failed,,failed
+Qwen4-Max,healthcare,healthcare-c055a46550e7537eea69,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-a9eefdbdeee6079c6b6d,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-0dd91da1c81397d5d78d,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-074be8da168334ef9ab2,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-8ef4fac03d46bf88a0e5,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-94afa9fb77b33dc565b0,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-37c31cf3c4e790efe18e,original,failed,passed,,passed
+Qwen4-Max,healthcare,healthcare-ce231ff36f6639e8af6a,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-4e29e823998056ffa487,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-fc0b32467845e3c47149,original,passed,passed,,passed
+Qwen4-Max,healthcare,healthcare-2d84a293acbac39d1618,original,failed,passed,,passed

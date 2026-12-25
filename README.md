@@ -4,6 +4,8 @@ A standalone agent that can follow Arabic instructions, ask for clarification, i
 
 **Why these choices?** The decision record connects each design choice to its source, engineering rationale, test and remaining uncertainty. It covers the Arabic naming evidence, OpenAI and Anthropic implementations, and the separate roles of the harness and benchmark. [Decision record](docs/DECISIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Wire protocol](docs/PROTOCOL.md)
 
+The SARJ-500 report compares the assisted Arabic harness with the default runner on the same 500 tasks for GPT-6.1 Sol, Claude Sonnet 5.5 and Qwen4-Max. [Results and paired outcomes](reports/2026-12-25/README.md)
+
 ## Tested Arabic configuration
 
 For hosted `openai.gpt-oss-20b` on Bedrock, use the paired-catalog preset below. It selects English controller instructions and tool descriptions, Modern Standard Arabic replies, and temperature `0.001`. In a 24-case confirmation, English and Arabic tool descriptions each completed 19 cases through the final reply. The experiments and individual results are in the [hosted calibration report](reports/2026-12-01/CALIBRATION.md).
