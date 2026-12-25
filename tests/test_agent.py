@@ -77,6 +77,54 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(decode(provider.requests[1]["input"][-1]["output"]), "السجل ٠٠١٥، ولا أوافق على الكتابة.")
         self.assertEqual(gateway.calls, [])
 
+    def test_argument_guide_uses_the_active_catalog_and_preserves_nested_requirements(self):
+        proposal = {"type": "object", "properties": {"when": {"type": "string", "minLength": 1}},
+                    "required": ["when"], "additionalProperties": False}
+        fields = {"type": "object", "properties": {"question": {"type": "string"}, "proposal": proposal},
+                  "required": ["question"], "additionalProperties": False}
+        spec = {"name": "clarify", "description": "Ask.", "parameters": fields}
+        prompts = []
+        for tools, interactive in [([], False), ([spec], False), ([spec], True)]:
+            provider, events = FakeProvider([final()]), []
+            result = Agent(provider, record=events.append).run(public(tools=tools, interactive=interactive), PublicGateway())
+            message = provider.requests[0]["instructions"]
+            self.assertEqual(result["profile"], events[0]["profile"])
+            self.assertEqual(result["profile"]["tool_guidance_version"], "tool-input-guide-v1")
+            self.assertEqual(QUESTION_TOOL in message, interactive)
+            if tools:
+                self.assertIn('clarify  {"question": string, "proposal"?: {"when": string}}', message)
+                self.assertEqual(provider.requests[0]["tools"][0]["parameters"], fields)
+            else:
+                self.assertIn("لا تتوفر دوال", message)
+                self.assertNotIn("clarify", message)
+            prompts.append(result["profile"]["effective_instructions_sha256"])
+        self.assertEqual(len(set(prompts)), 3)
+
+    def test_conditional_fields_and_references_keep_the_full_native_schema(self):
+        fields = {"type": "object", "properties": {
+            "x/y": {"$ref": "#/$defs/query"}, "tags": {"type": "array", "items": {"type": "string"}}},
+            "anyOf": [{"required": ["x/y"]}, {"required": ["tags"]}], "additionalProperties": False,
+            "$defs": {"query": {"type": "string", "pattern": "^[a-z]+$"}}}
+        spec = {"name": "filter_records", "description": "Filter.", "parameters": fields}
+        provider = FakeProvider([final()])
+        Agent(provider).run(public(tools=[spec]), PublicGateway())
+        self.assertEqual(provider.requests[0]["tools"][0]["parameters"], fields)
+        self.assertIn('{"x/y"?: …, "tags"?: [string]} anyOf(required("x/y"), required("tags"))',
+                      provider.requests[0]["instructions"])
+
+    def test_guide_uses_public_machine_literals_and_does_not_choose_an_alternative(self):
+        schema = {"type": "object", "properties": {
+            "mode": {"const": "READ"}, "unit": {"enum": ["mL", "L"]},
+            "entry": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "integer"}}]}},
+            "required": ["mode", "entry"], "additionalProperties": False}
+        provider = FakeProvider([final()])
+        Agent(provider).run(public(tools=[{"name": "inspect_entry", "description": "", "parameters": schema}]),
+                            PublicGateway())
+        prompt = provider.requests[0]["instructions"]
+        self.assertIn('inspect_entry  {"mode": const("READ"), "entry": oneOf(string, [integer]), '
+                      '"unit"?: enum("mL", "L")}', prompt)
+        self.assertEqual(provider.requests[0]["tools"][0]["parameters"], schema)
+
     def test_catalog_language_and_controller_language_vary_independently(self):
         prose = {
             "en": ("Look up a record.", "Public record identifier."),

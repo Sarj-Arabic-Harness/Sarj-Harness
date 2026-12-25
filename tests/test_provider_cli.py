@@ -1,4 +1,5 @@
 import json
+from hashlib import sha256
 import os
 from pathlib import Path
 import select
@@ -75,6 +76,35 @@ class ProviderTests(unittest.TestCase):
 
 
 class CLITests(unittest.TestCase):
+    def test_workflow_guidance_changes_only_instructions_and_records_the_condition(self):
+        from sarj_harness.profiles import WORKFLOW_GUIDANCE
+
+        opening = {"kind": "begin", "public": {"request": "تحقّق من السجل.", "policy": "Public policy",
+                   "tools": [{"name": "read_record", "description": "Read", "parameters": {"type": "object"}}]}}
+        denied = {"ok": False, "error": {"code": "CONFLICT", "commit_state": "not_committed"}}
+        for language in ("ar", "en"):
+            observations = {}
+            for mode in ("baseline", *WORKFLOW_GUIDANCE):
+                with self.subTest(language=language, mode=mode), HTTPFixture([tool(), final()]) as fixture:
+                    with self.process(fixture.endpoint, arguments=["--controller-language", language,
+                                      "--workflow-guidance", mode]) as child:
+                        child.stdin.write(encode(opening) + "\n")
+                        child.stdin.flush()
+                        event = decode(child.stdout.readline())
+                        self.assertEqual((event["tool"], event["call_id"]), ("read_record", "call-1"))
+                        result, err = child.communicate(encode({"kind": "tool_response", "call_id": "call-1",
+                                                               "value": denied}) + "\n", timeout=5)
+                        self.assertEqual(child.returncode, 0, err)
+                    self.assertEqual(decode(result)["profile"].get("workflow_guidance", "baseline"), mode)
+                    self.assertEqual(len(fixture.requests), 2)
+                    self.assertEqual(decode(fixture.requests[1]["input"][-1]["output"]), denied)
+                    observations[mode] = fixture.requests
+            for mode, hints in WORKFLOW_GUIDANCE.items():
+                for base, changed in zip(observations["baseline"], observations[mode], strict=True):
+                    self.assertNotIn(hints[language], base["instructions"])
+                    self.assertIn(hints[language], changed["instructions"])
+                    self.assertEqual({**changed, "instructions": base["instructions"]}, base)
+
     def process(self, endpoint, trace=None, arguments=(), **env_overrides):
         args = [sys.executable, "-m", "sarj_harness", "--model", "fixture", "--endpoint", endpoint,
                 "--max-wall-seconds", "5", "--request-timeout", "2"]
@@ -104,6 +134,40 @@ class CLITests(unittest.TestCase):
                 self.assertIn("أَمَل 0015", fixture.requests[1]["input"][-1]["output"])
             finally:
                 if child.poll() is None: child.kill(); child.communicate()
+
+    def test_cli_teaches_the_same_tool_name_with_each_callers_actual_layout(self):
+        fields = {"type": "object", "properties": {"query": {"type": "string"}},
+                  "required": ["query"], "additionalProperties": False}
+        for language, schema, args, layout in [
+            ("ar", fields, {"query": "مدرسة"}, '{"query": string}'),
+            ("en", {"type": "object", "properties": {"input": fields}, "required": ["input"],
+                    "additionalProperties": False}, {"input": {"query": "مدرسة"}}, '{"input": {"query": string}}'),
+        ]:
+            spec = {"name": "search", "description": "بحث", "parameters": schema, "strict": False}
+            public = {"request": "ابحث عن مدرسة", "policy": "Public read access", "tools": [spec]}
+            with self.subTest(language=language), HTTPFixture([tool(encode(args), name="search"), final()]) as fixture:
+                child = self.process(fixture.endpoint, arguments=["--controller-language", language])
+                try:
+                    child.stdin.write(encode({"kind": "begin", "public": public}) + "\n")
+                    child.stdin.flush()
+                    self.assertTrue(select.select([child.stdout], [], [], 5)[0])
+                    event = decode(child.stdout.readline())
+                    self.assertEqual(event["arguments"], args)
+                    output, err = child.communicate(encode({"kind": "tool_response", "call_id": event["call_id"],
+                                                           "value": {"matches": []}}) + "\n", timeout=5)
+                    self.assertEqual(child.returncode, 0, err)
+                    self.assertEqual(len(fixture.requests), 2)
+                    instructions = fixture.requests[0]["instructions"]
+                    self.assertIn("search  " + layout, instructions)
+                    self.assertIn("دالة واحدة" if language == "ar" else "at most one function call", instructions)
+                    for packet in fixture.requests:
+                        self.assertEqual(packet["instructions"], instructions)
+                        self.assertEqual(packet["tools"], [{"type": "function", **spec}])
+                        self.assertFalse(packet["parallel_tool_calls"])
+                    self.assertEqual(decode(output)["profile"]["effective_instructions_sha256"],
+                                     sha256(instructions.encode()).hexdigest())
+                finally:
+                    if child.poll() is None: child.kill(); child.communicate()
 
     def test_bedrock_argfile_uses_dedicated_credential_and_calibrated_settings(self):
         root = Path(__file__).resolve().parents[1]

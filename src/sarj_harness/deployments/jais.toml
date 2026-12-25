@@ -1,0 +1,21 @@
+name = "jais"
+provider = "chat-completions"
+model = "inception42/Jais-3-32B"
+revision = "c87efc1f6d94b1f5152ba1d2220aa68cdcb5f4ed"
+endpoint_env = "SARJ_JAIS_ENDPOINT"
+api_key_env = "SARJ_JAIS_API_KEY"
+
+[serving]
+software = "vLLM 0.30.0"
+image_digest = "sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
+context_tokens = 32768
+tool_parser = "k2_horizon"
+reasoning_parser = "k2_horizon"
+template = "tokenizer template at model revision"
+tokenizer = "model revision; no separate override recorded"
+code_revision = "c87efc1f6d94b1f5152ba1d2220aa68cdcb5f4ed"
+
+[evidence]
+artifact = "local4-setup-20261121/SERVING_CANDIDATES.json"
+model_source = "https://huggingface.co/inception42/Jais-3-32B/tree/c87efc1f6d94b1f5152ba1d2220aa68cdcb5f4ed"
+observed = "November native Chat round trip and five-case smoke"
