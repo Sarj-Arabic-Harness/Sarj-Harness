@@ -1,13 +1,20 @@
 """Harness-owned public wire types. No imports from another project."""
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 import math
 import re
 from typing import Protocol
 
 from .codec import detached
 from .errors import HarnessError
+from .model_api import ModelWire
 
 QUESTION_TOOL = "harness_request_user_input"
+
+
+@dataclass(frozen=True)
+class RejectedToolCall:
+    """The executor rejected this attempt without effects and permits correction."""
+    error: dict
 
 
 @dataclass(frozen=True)
@@ -42,11 +49,22 @@ class PublicRequest:
     tools: list
     context: object = None
     interactive: bool = False
+    final_tool: str | None = None
+    commit_verification: dict | None = None
+
+    def as_packet(self):
+        packet = asdict(self)
+        if self.final_tool is None:
+            del packet["final_tool"]
+        if self.commit_verification is None:
+            del packet["commit_verification"]
+        return packet
 
     @classmethod
     def parse(cls, payload):
         value = detached(payload)
-        if not isinstance(value, dict) or set(value) - {"request", "policy", "tools", "context", "interactive"}:
+        if not isinstance(value, dict) or set(value) - {
+                "request", "policy", "tools", "context", "interactive", "final_tool", "commit_verification"}:
             raise HarnessError("invalid_public_request")
         if not isinstance(value.get("request"), str) or not value["request"].strip():
             raise HarnessError("invalid_public_request")
@@ -68,7 +86,28 @@ class PublicRequest:
             seen.add(tool["name"])
             # Explicit false prevents Responses from silently choosing strict-schema normalization.
             tools.append({**tool, "strict": tool.get("strict", False)})
-        return cls(value["request"], value["policy"], tools, value.get("context"), value.get("interactive", False))
+        terminal = value.get("final_tool")
+        if "final_tool" in value:
+            schema = next((t["parameters"] for t in tools if t["name"] == terminal), {})
+            fields = schema.get("properties")
+            if (not isinstance(fields, dict) or set(fields) != {"content"}
+                    or not isinstance(fields["content"], (dict, bool)) or schema.get("required") != ["content"]):
+                raise HarnessError("invalid_final_tool_declaration")
+        verification = value.get("commit_verification")
+        if "commit_verification" in value:
+            eligible = {t["name"] for t in tools} - {terminal, "sarj_ask_user", "sarj_assistant_message"}
+            if not isinstance(verification, dict) or not verification or not set(verification) <= eligible:
+                raise HarnessError("invalid_commit_verification")
+            for rule in verification.values():
+                if not isinstance(rule, dict) or set(rule) != {"read_tool", "identifier_path"}:
+                    raise HarnessError("invalid_commit_verification")
+                reader, path = rule["read_tool"], rule["identifier_path"]
+                if (not isinstance(reader, str) or reader not in eligible - verification.keys()
+                        or not isinstance(path, list) or not path
+                        or any(not isinstance(key, str) or not key for key in path)):
+                    raise HarnessError("invalid_commit_verification")
+        return cls(value["request"], value["policy"], tools, value.get("context"),
+                   value.get("interactive", False), terminal, verification)
 
 
 class ExternalGateway(Protocol):
@@ -78,4 +117,5 @@ class ExternalGateway(Protocol):
 
 class Provider(Protocol):
     model: str
+    wire: ModelWire
     def generate(self, payload: dict, timeout: float) -> dict: ...

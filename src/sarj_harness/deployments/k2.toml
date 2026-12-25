@@ -1,0 +1,21 @@
+name = "k2"
+provider = "chat-completions"
+model = "IFM/K2-Horizon-7B"
+revision = "1ad5223c80f635ede5fb926f6304dc7228246a4b"
+endpoint_env = "SARJ_K2_ENDPOINT"
+api_key_env = "SARJ_K2_API_KEY"
+
+[serving]
+software = "vLLM 0.30.0"
+image_digest = "sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
+context_tokens = 32768
+tool_parser = "k2_horizon"
+reasoning_parser = "k2_horizon"
+template = "tokenizer template at model revision"
+tokenizer = "model revision; no separate override recorded"
+code_revision = "1ad5223c80f635ede5fb926f6304dc7228246a4b"
+
+[evidence]
+artifact = "local4-setup-20261121/SERVING_CANDIDATES.json"
+model_source = "https://huggingface.co/IFM/K2-Horizon-7B/tree/1ad5223c80f635ede5fb926f6304dc7228246a4b"
+observed = "November native Chat round trip and five-case smoke"

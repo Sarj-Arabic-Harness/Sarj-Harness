@@ -1,0 +1,21 @@
+name = "qwen"
+provider = "responses"
+model = "Qwen/Qwen3.8-27B"
+revision = "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+endpoint_env = "SARJ_QWEN_ENDPOINT"
+api_key_env = "SARJ_QWEN_API_KEY"
+
+[serving]
+software = "vLLM 0.30.0"
+image_digest = "sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
+context_tokens = 65536
+tool_parser = "qwen3_coder"
+reasoning_parser = "qwen3"
+template = "tokenizer template at model revision"
+tokenizer = "model revision; no separate override recorded"
+historical_output_limit = 8192
+
+[evidence]
+artifact = "standalone-domain250-native-20261203/serving.json"
+model_source = "https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+observed = "December archived Responses turns"
